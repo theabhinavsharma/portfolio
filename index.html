@@ -6,919 +6,1621 @@
 <title>Abhinav Sharma — Product Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,600;1,9..144,200;1,9..144,600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#07080f;--bg2:#0c0e1c;
-  --glass:rgba(255,255,255,.04);--glass-b:rgba(255,255,255,.09);
-  --purple:#6c63ff;--teal:#00d4aa;
-  --mp:#FF2D72;--mv:#9B2FF7;
-  --text:#e8eaf6;--muted:#8892b0;--faint:#1e2340;
+/* ─── RESET & ROOT ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cosmos: #04050f;
+  --glass: rgba(255,255,255,.07);
+  --glass-b: rgba(255,255,255,.13);
+  --glass-h: rgba(255,255,255,.12);
+  --purple: #8B5CF6;
+  --purple-g: rgba(139,92,246,.25);
+  --cyan: #06B6D4;
+  --cyan-g: rgba(6,182,212,.2);
+  --pink: #F43F5E;
+  --pink-g: rgba(244,63,94,.22);
+  --gold: #F59E0B;
+  --text: #F1F5F9;
+  --muted: #94A3B8;
+  --faint: rgba(255,255,255,.07);
 }
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cosmos);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+body.touch-device { cursor: auto; }
 
-/* PROGRESS */
-#prog{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--purple),var(--teal));z-index:300;transition:width .08s linear}
+/* ─── PROGRESS ─── */
+#prog {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  z-index: 400; transition: width .08s linear;
+  box-shadow: 0 0 8px var(--purple);
+}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;backdrop-filter:blur(20px) saturate(1.5);background:rgba(7,8,15,.8);border-bottom:1px solid var(--faint);transition:background .3s}
-.nav-logo{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;background:linear-gradient(135deg,#fff 20%,var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-@media(max-width:600px){.nav-links{display:none}}
+/* ─── PLANET CURSOR ─── */
+#cursor {
+  position: fixed; pointer-events: none; z-index: 9999;
+  width: 22px; height: 22px;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s;
+}
+#cursor-body {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #c4b5fd 0%, #7c3aed 45%, #2e1065 100%);
+  box-shadow: 0 0 18px rgba(139,92,246,.8), 0 0 40px rgba(139,92,246,.3);
+  position: absolute; top: 0; left: 0;
+  transition: background .3s, box-shadow .3s;
+}
+#cursor-ring {
+  position: absolute;
+  width: 46px; height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196,181,253,.65);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotateX(72deg);
+  box-shadow: 0 0 6px rgba(139,92,246,.4);
+  animation: ringpin 6s linear infinite;
+  transition: border-color .3s;
+}
+@keyframes ringpin { to { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(360deg); } }
 
-/* HERO */
-#hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:0 5%;overflow:hidden}
-#particles-canvas{position:absolute;inset:0;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
-.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(108,99,255,.18),transparent 70%);top:-100px;right:-100px}
-.orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,170,.12),transparent 70%);bottom:-50px;left:10%}
-.orb-3{width:300px;height:300px;background:radial-gradient(circle,rgba(255,45,114,.1),transparent 70%);top:40%;right:30%}
-.hero-c{position:relative;z-index:1;max-width:800px}
-.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem}
-.eyebrow span{width:28px;height:1px;background:var(--teal)}
-h1.hero-h{font-family:'Fraunces',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:300;line-height:1.06;letter-spacing:-.03em;margin-bottom:1.5rem}
-h1.hero-h em{font-style:italic;background:linear-gradient(135deg,var(--purple),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin-bottom:2.5rem;line-height:1.85}
-.hero-sub strong{color:var(--text)}
-.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:8px;font-size:.875rem;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s;cursor:pointer;border:none}
-.btn:hover{transform:translateY(-2px)}
-.btn-p{background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;box-shadow:0 4px 20px rgba(108,99,255,.35)}
-.btn-p:hover{box-shadow:0 8px 32px rgba(108,99,255,.55)}
-.btn-g{background:transparent;color:var(--text);border:1px solid var(--faint)}
-.btn-g:hover{border-color:var(--purple);color:var(--purple)}
-.hero-stats{display:flex;gap:3rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--faint)}
-.stat-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:600;background:linear-gradient(135deg,#fff,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
-.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.35rem}
-.hero-c>*{opacity:0;animation:fadeUp .7s ease both}
-.eyebrow{animation-delay:.05s}.hero-h{animation-delay:.18s}.hero-sub{animation-delay:.32s}.hero-cta{animation-delay:.46s}.hero-stats{animation-delay:.6s}
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#cursor.hover #cursor-body {
+  background: radial-gradient(circle at 35% 32%, #a5f3fc 0%, #0891b2 45%, #0c4a6e 100%);
+  box-shadow: 0 0 22px rgba(6,182,212,.9), 0 0 50px rgba(6,182,212,.35);
+  width: 30px; height: 30px;
+}
+#cursor.hover #cursor-ring { border-color: rgba(165,243,252,.7); width: 58px; height: 17px; }
+#cursor.meesho #cursor-body {
+  background: radial-gradient(circle at 35% 32%, #fda4af 0%, #e11d48 45%, #4c0519 100%);
+  box-shadow: 0 0 22px rgba(244,63,94,.9), 0 0 50px rgba(244,63,94,.35);
+}
+#cursor.meesho #cursor-ring { border-color: rgba(253,164,175,.7); }
+#cursor.click #cursor-body { transform: scale(.75); }
 
-/* TICKER */
-.ticker-wrap{overflow:hidden;background:var(--faint);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:.7rem 0}
-.ticker-track{display:flex;gap:3rem;width:max-content;animation:ticker 35s linear infinite}
-.ticker-track:hover{animation-play-state:paused}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-item{display:flex;align-items:center;gap:.5rem;white-space:nowrap;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.ticker-item span{color:var(--purple);font-size:.6rem}
+.cparticle {
+  position: fixed; border-radius: 50%;
+  background: radial-gradient(circle, var(--purple), transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none; z-index: 9998;
+  animation: pdrift .7s ease-out forwards;
+}
+@keyframes pdrift {
+  0%   { opacity: .7; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0;  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); }
+}
 
-/* SECTION COMMONS */
-section{padding:7rem 5%;position:relative}
-.s-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:.75rem}
-.s-label::before{content:'';width:18px;height:1px;background:var(--purple)}
-h2.sh{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.18;letter-spacing:-.02em;margin-bottom:3rem}
+/* ─── STARS CANVAS ─── */
+#starfield {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+/* ─── NEBULA BLOBS ─── */
+.nebula {
+  position: fixed; border-radius: 50%;
+  filter: blur(90px); pointer-events: none; z-index: 0;
+  animation: ndrift 18s ease-in-out infinite alternate;
+}
+.n1 { width:700px; height:700px; background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%); top:-150px; right:-100px; animation-duration:20s; }
+.n2 { width:500px; height:500px; background:radial-gradient(circle,rgba(6,182,212,.12),transparent 70%); bottom:-100px; left:5%; animation-duration:16s; animation-delay:-7s; }
+.n3 { width:400px; height:400px; background:radial-gradient(circle,rgba(244,63,94,.09),transparent 70%); top:40%; left:55%; animation-duration:24s; animation-delay:-4s; }
+.n4 { width:350px; height:350px; background:radial-gradient(circle,rgba(245,158,11,.07),transparent 70%); top:60%; right:15%; animation-duration:14s; animation-delay:-11s; }
+@keyframes ndrift {
+  0%   { transform: translate(0,0) scale(1); }
+  33%  { transform: translate(40px,-30px) scale(1.12); }
+  66%  { transform: translate(-25px,40px) scale(.9); }
+  100% { transform: translate(15px,-15px) scale(1.06); }
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .9rem 5%;
+  background: rgba(4,5,15,.75);
+  backdrop-filter: blur(24px) saturate(1.6);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600;
+  background: linear-gradient(135deg, #fff 20%, var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -.01em;
+}
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: .78rem;
+  font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+@media(max-width:640px) { .nav-links { display: none; } }
+
+/* ─── SECTION COMMONS ─── */
+section { position: relative; z-index: 1; }
+.s-pad { padding: 7rem 5%; }
+.s-label {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--purple); margin-bottom: .75rem;
+}
+.s-label::before { content: ''; width: 16px; height: 1px; background: var(--purple); }
+.s-label.pink { color: var(--pink); }
+.s-label.pink::before { background: var(--pink); }
+h2.sh {
+  font-family: 'Fraunces', serif; font-size: clamp(1.8rem,3.5vw,2.8rem);
+  font-weight: 200; line-height: 1.15; letter-spacing: -.025em; margin-bottom: 3rem;
+}
+
+/* ─── GLASS ─── */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border-radius: 20px;
+}
+.glass-shimmer { position: relative; overflow: hidden; }
+.glass-shimmer::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.11), transparent 55%);
+  opacity: 0; transition: opacity .3s; border-radius: inherit;
+}
+.glass-shimmer:hover::after { opacity: 1; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 0 5%; position: relative;
+}
+.hero-c { position: relative; z-index: 2; max-width: 820px; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1.4rem;
+}
+.hero-eyebrow span { width: 26px; height: 1px; background: var(--cyan); }
+h1.hero-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-weight: 200; line-height: 1.04; letter-spacing: -.04em; margin-bottom: 1.2rem;
+}
+h1.hero-name em {
+  font-style: italic;
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 40%, #06B6D4 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.role-ticker {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: 1.15rem; color: var(--muted); margin-bottom: 2rem; height: 1.8rem; overflow: hidden;
+}
+.role-ticker span { color: var(--purple); font-size: .6rem; }
+.role-track { display: flex; flex-direction: column; overflow: hidden; height: 1.8rem; position: relative; }
+.role-track .role-word {
+  height: 1.8rem; display: flex; align-items: center;
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 200;
+  font-size: 1.2rem; color: var(--text); letter-spacing: -.01em;
+  transform: translateY(0); animation: none;
+}
+.hero-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,.08);
+}
+.stat-pill {
+  display: flex; flex-direction: column;
+  background: var(--glass); border: 1px solid var(--glass-b);
+  border-radius: 14px; padding: .9rem 1.4rem;
+  backdrop-filter: blur(20px);
+  transition: border-color .2s, transform .2s;
+}
+.stat-pill:hover { border-color: rgba(139,92,246,.45); transform: translateY(-3px); }
+.stat-n {
+  font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 600; line-height: 1;
+  background: linear-gradient(135deg, #fff, var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-l { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; }
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  color: var(--muted); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; z-index: 2;
+}
+.scroll-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--purple); animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(139,92,246,.6); } 50% { box-shadow:0 0 0 10px rgba(139,92,246,0); } }
+
+/* ─── TICKER ─── */
+.ticker-strip {
+  position: relative; z-index: 1;
+  overflow: hidden; padding: .65rem 0;
+  background: rgba(255,255,255,.03);
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.ticker-track {
+  display: flex; gap: 2.5rem; width: max-content;
+  animation: tickmove 38s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes tickmove { to { transform: translateX(-50%); } }
+.ti {
+  display: flex; align-items: center; gap: .5rem; white-space: nowrap;
+  font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted);
+}
+.ti-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--purple); }
+
+/* ─── BENTO GRID ─── */
+#bento { padding: 6rem 5%; }
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 1rem;
+}
+.b-role    { grid-column: 1 / 6;  grid-row: 1 / 3; }
+.b-radar   { grid-column: 6 / 10; grid-row: 1 / 3; }
+.b-meesho  { grid-column: 10 / 13; grid-row: 1 / 2; }
+.b-ach     { grid-column: 10 / 13; grid-row: 2 / 3; }
+.b-cos     { grid-column: 1 / 5;   grid-row: 3 / 4; }
+.b-edu     { grid-column: 5 / 9;   grid-row: 3 / 4; }
+.b-fun     { grid-column: 9 / 13;  grid-row: 3 / 4; }
+@media(max-width:900px) {
+  .bento-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .b-role,.b-radar,.b-meesho,.b-ach,.b-cos,.b-edu,.b-fun { grid-column: auto; grid-row: auto; }
+}
+@media(max-width:560px) {
+  .bento-grid { grid-template-columns: 1fr; }
+}
+
+/* Bento card shared */
+.bento-card {
+  padding: 1.75rem;
+  transition: border-color .22s, transform .22s, box-shadow .22s;
+}
+.bento-card:hover {
+  border-color: rgba(139,92,246,.35);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 50px rgba(139,92,246,.08);
+}
+
+/* Role card */
+.b-role {
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(135deg, rgba(139,92,246,.1) 0%, rgba(6,182,212,.06) 100%);
+  border: 1px solid rgba(139,92,246,.25);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 2rem;
+  min-height: 280px;
+}
+.role-live {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3);
+  border-radius: 100px; padding: .25rem .75rem;
+  font-size: .67rem; font-weight: 700; color: #34d399; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 1.25rem; width: fit-content;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #34d399;
+  animation: pulse 1.8s ease infinite;
+}
+.role-company {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem;
+}
+.role-co-logo {
+  width: 40px; height: 40px; border-radius: 10px; object-fit: contain;
+  background: #fff; padding: 3px; flex-shrink: 0;
+}
+.role-co-fb {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; font-size: 1rem; font-weight: 800; color: #fff; flex-shrink: 0;
+}
+.role-co-name { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.role-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 200; line-height: 1.2; margin-bottom: .35rem; }
+.role-loc { font-size: .8rem; color: var(--muted); }
+.role-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.rtag {
+  font-size: .66rem; font-weight: 600; padding: .2rem .6rem; border-radius: 4px;
+  background: rgba(6,182,212,.1); color: var(--cyan); border: 1px solid rgba(6,182,212,.2);
+}
+
+/* Meesho teaser card */
+.b-meesho {
+  background: linear-gradient(135deg, rgba(244,63,94,.12) 0%, rgba(139,46,120,.08) 100%);
+  border: 1px solid rgba(244,63,94,.25);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.75rem;
+  cursor: pointer; transition: border-color .2s, transform .2s;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.b-meesho:hover { border-color: rgba(244,63,94,.55); transform: translateY(-4px); }
+.bm-label { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: .6rem; }
+.bm-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 200; line-height: 1.25; }
+.bm-arrow { font-size: 1.2rem; color: var(--pink); align-self: flex-end; margin-top: .5rem; }
+.bm-bar-wrap { margin-top: 1rem; }
+.bm-bar-label { font-size: .65rem; color: var(--muted); margin-bottom: .4rem; display: flex; justify-content: space-between; }
+.bm-bar-track { height: 4px; background: rgba(244,63,94,.15); border-radius: 2px; overflow: hidden; }
+.bm-bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), #c026d3); border-radius: 2px; width: 0%; transition: width 1.2s cubic-bezier(.16,1,.3,1); }
+
+/* Achievements card */
+.b-ach {
+  background: var(--glass); border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.75rem;
+}
+.ach-title { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.ach-items { display: flex; flex-direction: column; gap: .65rem; }
+.ach-item { display: flex; align-items: center; gap: .65rem; }
+.ach-badge {
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center;
+  justify-content: center; font-size: .9rem; flex-shrink: 0;
+}
+.ach-item-text { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.ach-item-text strong { color: var(--text); display: block; font-size: .82rem; }
+
+/* Radar card */
+.b-radar {
+  background: var(--glass); border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.75rem;
+  display: flex; flex-direction: column;
+}
+.radar-title { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); margin-bottom: 1rem; }
+.radar-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+svg.radar-svg { width: 100%; max-width: 240px; height: auto; overflow: visible; }
+.radar-grid { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1; }
+.radar-axis { stroke: rgba(255,255,255,.12); stroke-width: 1; }
+.radar-area { fill: rgba(139,92,246,.2); stroke: var(--purple); stroke-width: 2; }
+.radar-dot { fill: var(--purple); }
+.radar-label { font-family: 'Inter', sans-serif; font-size: 8px; fill: var(--muted); }
+
+/* Companies card */
+.b-cos {
+  background: var(--glass); border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.5rem 0;
+  overflow: hidden;
+}
+.cos-label { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0 1.5rem; margin-bottom: 1rem; }
+.co-track {
+  display: flex; gap: 2rem; width: max-content;
+  animation: tickmove 20s linear infinite; padding: 0 1.5rem;
+}
+.co-track:hover { animation-play-state: paused; }
+.co-item { display: flex; align-items: center; gap: .5rem; }
+.co-logo {
+  width: 28px; height: 28px; border-radius: 7px; object-fit: contain;
+  background: #fff; padding: 2px; flex-shrink: 0;
+}
+.co-fb {
+  width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center;
+  justify-content: center; font-size: .7rem; font-weight: 800; color: #fff; flex-shrink: 0;
+}
+.co-name { font-size: .72rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* Education card */
+.b-edu {
+  background: linear-gradient(135deg, rgba(139,92,246,.08) 0%, rgba(6,182,212,.05) 100%);
+  border: 1px solid rgba(139,92,246,.2);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.75rem;
+}
+.edu-uni { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); margin-bottom: .5rem; }
+.edu-name { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 200; margin-bottom: .5rem; }
+.edu-meta { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+.edu-badges { display: flex; gap: .4rem; margin-top: .75rem; flex-wrap: wrap; }
+.edu-badge {
+  font-size: .62rem; font-weight: 700; padding: .2rem .6rem; border-radius: 4px;
+  background: rgba(139,92,246,.1); color: #a78bfa; border: 1px solid rgba(139,92,246,.25);
+}
+
+/* Fun card */
+.b-fun {
+  background: var(--glass); border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px); border-radius: 20px; padding: 1.75rem;
+  overflow: hidden; position: relative;
+}
+.fun-title { font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.fun-items { position: relative; height: 80px; overflow: hidden; }
+.fun-item {
+  position: absolute; top: 0; left: 0; right: 0;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s, transform .5s;
+  display: flex; flex-direction: column; gap: .25rem;
+}
+.fun-item.active { opacity: 1; transform: none; }
+.fun-emoji { font-size: 1.5rem; }
+.fun-text { font-size: .85rem; color: var(--muted); }
 
 /* ─── MEESHO SPOTLIGHT ─── */
-#meesho{background:var(--bg2);overflow:hidden;padding:6rem 5% 0}
-.meesho-brand{display:flex;align-items:center;gap:1.25rem;margin-bottom:2.5rem}
-.meesho-logo-wrap{width:56px;height:56px;border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 30px rgba(255,45,114,.35)}
-.meesho-logo-wrap img{width:100%;height:100%;object-fit:contain}
-.meesho-logo-fallback{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;background:linear-gradient(135deg,var(--mp),var(--mv));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.meesho-badge{display:inline-flex;flex-direction:column}
-.meesho-badge strong{font-size:1rem;font-weight:700;background:linear-gradient(135deg,var(--mp),var(--mv));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.meesho-badge span{font-size:.75rem;color:var(--muted)}
-.meesho-hl{font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:300;line-height:1.2;letter-spacing:-.02em;max-width:700px;margin-bottom:3rem}
-.meesho-hl em{font-style:italic;color:var(--mp)}
+#meesho { padding: 7rem 5% 0; }
+.meesho-aura {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(244,63,94,.09), transparent 70%);
+}
+.meesho-top {
+  display: flex; align-items: flex-start; gap: 2rem;
+  margin-bottom: 3.5rem; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.meesho-identity { display: flex; align-items: center; gap: 1rem; flex: 1; }
+.meesho-logo-ring {
+  position: relative; flex-shrink: 0;
+}
+.meesho-logo-ring::before {
+  content: ''; position: absolute; inset: -5px; border-radius: 20px;
+  border: 1px solid rgba(244,63,94,.45);
+  animation: mring 3s ease-in-out infinite alternate;
+}
+@keyframes mring {
+  0%   { box-shadow: 0 0 12px rgba(244,63,94,.3); }
+  100% { box-shadow: 0 0 28px rgba(244,63,94,.6), 0 0 60px rgba(244,63,94,.2); }
+}
+.meesho-logo-box {
+  width: 62px; height: 62px; border-radius: 16px;
+  background: #fff; padding: 4px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.meesho-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+.meesho-logo-fb { font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; background:linear-gradient(135deg,var(--pink),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.meesho-info { flex: 1; }
+.meesho-co { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); margin-bottom: .3rem; }
+.meesho-role-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 200; line-height: 1.2; }
+.meesho-tenure { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+.meesho-headline { flex: 2; min-width: 260px; }
+.meesho-headline p {
+  font-family: 'Fraunces', serif; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 200;
+  line-height: 1.3; letter-spacing: -.01em;
+}
+.meesho-headline em { font-style: italic; color: var(--pink); }
 
-/* Meesho metrics */
-.meesho-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:0}
-@media(max-width:768px){.meesho-metrics{grid-template-columns:repeat(2,1fr)}}
-.m-metric{background:var(--glass);border:1px solid rgba(255,45,114,.2);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
-.m-metric:hover{border-color:rgba(255,45,114,.5);transform:translateY(-3px)}
-.m-metric::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,45,114,.05),transparent 60%);pointer-events:none}
-.m-metric-n{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:600;background:linear-gradient(135deg,var(--mp),var(--mv));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:.4rem}
-.m-metric-l{font-size:.78rem;color:var(--muted);line-height:1.5}
+/* Arc metrics */
+.meesho-arcs {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem; margin-bottom: 0; position: relative; z-index: 1;
+}
+@media(max-width:640px) { .meesho-arcs { grid-template-columns: repeat(2, 1fr); } }
+.arc-card {
+  background: rgba(244,63,94,.06); border: 1px solid rgba(244,63,94,.18);
+  border-radius: 20px; padding: 1.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: .75rem;
+  transition: border-color .2s, transform .2s;
+}
+.arc-card:hover { border-color: rgba(244,63,94,.45); transform: translateY(-4px); }
+.arc-svg-wrap { position: relative; width: 100px; height: 100px; }
+.arc-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.arc-track { fill: none; stroke: rgba(244,63,94,.12); stroke-width: 8; stroke-linecap: round; }
+.arc-fill {
+  fill: none; stroke-width: 8; stroke-linecap: round;
+  stroke-dasharray: 251.2; stroke-dashoffset: 251.2;
+  transition: stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1);
+}
+.arc-fill-1 { stroke: url(#arcGrad1); }
+.arc-fill-2 { stroke: url(#arcGrad2); }
+.arc-fill-3 { stroke: url(#arcGrad3); }
+.arc-fill-4 { stroke: url(#arcGrad4); }
+.arc-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.arc-val {
+  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 600; line-height: 1;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.arc-unit { font-size: .6rem; color: var(--muted); }
+.arc-label { font-size: .72rem; color: var(--muted); text-align: center; line-height: 1.4; }
 
-/* Meesho horizontal scroll */
-.meesho-h-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,45,114,.8);display:flex;align-items:center;gap:.5rem;padding:3rem 0 1.5rem}
-.meesho-h-label::before{content:'';width:18px;height:1px;background:var(--mp)}
-.meesho-h-scroll{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.meesho-h-inner{display:flex;gap:2rem;padding:0;align-items:stretch;width:max-content}
-.m-card{width:380px;flex-shrink:0;background:var(--glass);border:1px solid rgba(255,45,114,.18);border-radius:20px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem;transition:border-color .2s}
-.m-card:hover{border-color:rgba(255,45,114,.45)}
-.m-card-num{font-family:'Fraunces',serif;font-size:.9rem;color:rgba(255,45,114,.6);font-weight:300}
-.m-card-title{font-size:1.25rem;font-weight:700;color:var(--text);line-height:1.3}
-.m-card-metric{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:600;line-height:1;background:linear-gradient(135deg,var(--mp),var(--mv));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.m-card-desc{font-size:.875rem;color:var(--muted);line-height:1.75;flex:1}
-.m-card-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.m-tag{font-size:.68rem;font-weight:600;padding:.2rem .6rem;border-radius:4px;background:rgba(255,45,114,.1);color:rgba(255,150,150,.9);border:1px solid rgba(255,45,114,.2)}
+/* Meesho H-scroll */
+.meesho-h-label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(244,63,94,.7); display: flex; align-items: center; gap: .5rem;
+  padding: 3rem 0 1.5rem; position: relative; z-index: 1;
+}
+.meesho-h-label::before { content:''; width:16px; height:1px; background:var(--pink); }
+.mh-scroll { height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.mh-inner { display: flex; gap: 1.25rem; width: max-content; align-items: stretch; }
+.mh-card {
+  width: 360px; flex-shrink: 0;
+  background: rgba(244,63,94,.05); border: 1px solid rgba(244,63,94,.16);
+  border-radius: 22px; padding: 2.25rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+  transition: border-color .2s;
+}
+.mh-card:hover { border-color: rgba(244,63,94,.4); }
+.mh-num { font-family:'Fraunces',serif; font-size:.85rem; color:rgba(244,63,94,.5); font-weight:200; }
+.mh-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.mh-metric {
+  font-family: 'Fraunces', serif; font-size: 3.8rem; font-weight: 600; line-height: 1;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -.03em;
+}
+.mh-desc { font-size: .84rem; color: var(--muted); line-height: 1.75; flex: 1; }
+.mh-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.mh-tag {
+  font-size: .65rem; font-weight: 600; padding: .18rem .55rem; border-radius: 4px;
+  background: rgba(244,63,94,.08); color: rgba(253,164,175,.85); border: 1px solid rgba(244,63,94,.18);
+}
 
-/* SVG Chart */
-.meesho-chart-wrap{padding:3rem 0;position:relative}
-.meesho-chart-wrap .chart-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
-.growth-svg{width:100%;max-width:900px;height:100px}
-.chart-line-path{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2s ease}
-.chart-line-path.drawn{stroke-dashoffset:0}
-.chart-area-path{opacity:0;transition:opacity .6s ease .8s}
-.chart-area-path.drawn{opacity:1}
-.chart-dot{opacity:0;transition:opacity .3s ease 1.8s,transform .3s ease 1.8s;transform:scale(0)}
-.chart-dot.drawn{opacity:1;transform:scale(1)}
+/* Growth chart */
+.m-chart-wrap { padding: 2.5rem 0; position: relative; z-index: 1; }
+.m-chart-lbl { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .6rem; }
+.gchart { width: 100%; max-width: 900px; height: 80px; }
+.gc-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; transition: stroke-dashoffset 2.2s cubic-bezier(.16,1,.3,1); }
+.gc-area { opacity: 0; transition: opacity .8s ease 1s; }
+.gc-dot { opacity: 0; transform-origin: 900px 5px; transform: scale(0); transition: opacity .3s ease 2s, transform .3s ease 2s; }
+.gc-line.drawn { stroke-dashoffset: 0; }
+.gc-area.drawn { opacity: 1; }
+.gc-dot.drawn { opacity: 1; transform: scale(1); }
 
-/* LOGOS STRIP */
-.logos-strip{overflow:hidden;padding:2.5rem 0;background:var(--bg2);border-top:1px solid var(--faint);border-bottom:1px solid var(--faint)}
-.logos-track{display:flex;gap:4rem;width:max-content;animation:ticker 28s linear infinite;align-items:center}
-.logos-track:hover{animation-play-state:paused}
-.logo-item{display:flex;align-items:center;gap:.75rem;opacity:.55;transition:opacity .2s;filter:grayscale(1)}
-.logo-item:hover{opacity:1;filter:none}
-.logo-img{width:36px;height:36px;border-radius:8px;object-fit:contain;background:#fff;padding:3px}
-.logo-name{font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap}
-.logo-fallback{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff;flex-shrink:0}
+/* ─── CONSTELLATION / EXPERIENCE ─── */
+#experience { padding: 7rem 5%; }
+.constellation-wrap { position: relative; }
+.cst-svg-layer {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.cst-node-list { position: relative; display: flex; flex-direction: column; gap: 0; }
+.cst-node {
+  display: grid; grid-template-columns: 40px 1fr;
+  align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0;
+  cursor: pointer;
+}
+.cst-orb-wrap { display: flex; flex-direction: column; align-items: center; padding-top: .2rem; }
+.cst-orb {
+  position: relative; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s;
+}
+.cst-orb::before {
+  content: ''; position: absolute; border-radius: 50%;
+  animation: orbpulse 3s ease infinite;
+  border: 1px solid;
+}
+@keyframes orbpulse {
+  0%  { inset: -4px; opacity: .5; }
+  50% { inset: -10px; opacity: .1; }
+  100% { inset: -4px; opacity: .5; }
+}
+.cst-node:hover .cst-orb { transform: scale(1.18); }
+.cst-line { width: 1px; flex: 1; min-height: 20px; background: linear-gradient(to bottom, rgba(139,92,246,.3), rgba(6,182,212,.1)); margin-top: 4px; }
+.orb-lg { width: 40px; height: 40px; }
+.orb-lg::before { border-color: rgba(139,92,246,.4); }
+.orb-md { width: 34px; height: 34px; }
+.orb-md::before { border-color: rgba(6,182,212,.3); }
+.orb-sm { width: 28px; height: 28px; }
+.orb-sm::before { border-color: rgba(148,163,184,.2); }
+.cst-node-logo { width: 60%; height: 60%; border-radius: 6px; object-fit: contain; }
+.cst-node-fb {
+  width: 60%; height: 60%; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .6rem; font-weight: 900; color: #fff;
+}
+.cst-content { padding-bottom: 1rem; }
+.cst-co { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .2rem; }
+.cst-title { font-size: 1rem; font-weight: 600; margin-bottom: .15rem; }
+.cst-date { font-size: .74rem; color: var(--muted); margin-bottom: .75rem; }
+.cst-card {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .4s cubic-bezier(.16,1,.3,1);
+  overflow: hidden;
+}
+.cst-card.open { grid-template-rows: 1fr; }
+.cst-card-inner {
+  overflow: hidden; min-height: 0;
+  background: var(--glass); border: 1px solid var(--glass-b);
+  border-radius: 16px; padding: 0;
+  transition: padding .4s, border-color .2s;
+  backdrop-filter: blur(20px);
+}
+.cst-card.open .cst-card-inner { padding: 1.5rem; }
+.cst-card:hover .cst-card-inner { border-color: rgba(139,92,246,.3); }
+.cst-bul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+.cst-bul li {
+  color: var(--muted); font-size: .84rem; line-height: 1.7;
+  padding-left: 1.1rem; position: relative;
+}
+.cst-bul li::before { content: '▸'; position: absolute; left: 0; color: var(--purple); font-size: .6rem; top: .22rem; }
+.cst-bul strong { color: var(--text); }
+.cst-etags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .85rem; }
+.cetag {
+  font-size: .64rem; font-weight: 600; padding: .16rem .55rem; border-radius: 4px;
+  background: rgba(139,92,246,.09); color: #a78bfa; border: 1px solid rgba(139,92,246,.2);
+}
+.cst-toggle {
+  display: inline-flex; align-items: center; gap: .35rem;
+  font-size: .7rem; color: var(--purple); font-weight: 600;
+  margin-top: .5rem; transition: gap .2s;
+}
+.cst-node:hover .cst-toggle { gap: .55rem; }
+.toggle-arrow { transition: transform .3s; }
+.cst-node.expanded .toggle-arrow { transform: rotate(90deg); }
 
-/* ABOUT */
-#about{background:var(--bg)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
-.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem;font-size:1.02rem}
-.about-text p strong{color:var(--text)}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.pill{padding:.3rem .85rem;border-radius:100px;font-size:.75rem;font-weight:600;border:1px solid}
-.pill-p{border-color:rgba(108,99,255,.45);color:#a29bff;background:rgba(108,99,255,.08)}
-.pill-t{border-color:rgba(0,212,170,.4);color:var(--teal);background:rgba(0,212,170,.06)}
-.about-aside{display:flex;flex-direction:column;gap:1rem}
-.aside-c{background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:1.4rem;transition:border-color .2s,transform .2s}
-.aside-c:hover{border-color:rgba(108,99,255,.35);transform:translateX(5px)}
-.aside-c-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:.6rem}
-.aside-c p{color:var(--muted);font-size:.875rem;line-height:1.7}
-.aside-c p strong{color:var(--text)}
-
-/* EXPERIENCE */
-#experience{background:var(--bg2)}
-.timeline{position:relative;padding-left:2rem}
-.tl-line{position:absolute;left:.5rem;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--purple),var(--teal),transparent);transform-origin:top;transform:scaleY(0)}
-.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
-.tl-item.vis{opacity:1;transform:none}
-.tl-dot{position:absolute;left:-1.95rem;top:.4rem;width:18px;height:18px;border-radius:50%;background:var(--bg2);border:2px solid var(--purple);box-shadow:0 0 10px rgba(108,99,255,.4)}
-.tl-dot.cur{border-color:var(--teal);box-shadow:0 0 14px rgba(0,212,170,.55);background:rgba(0,212,170,.1)}
-.exp-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:1.75rem 2rem;transition:border-color .2s,box-shadow .2s}
-.exp-card:hover{border-color:rgba(108,99,255,.3);box-shadow:0 4px 40px rgba(108,99,255,.07)}
-.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.75rem;flex-wrap:wrap}
-.exp-co-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.25rem}
-.exp-logo{width:32px;height:32px;border-radius:8px;object-fit:contain;background:#fff;padding:2px;flex-shrink:0}
-.exp-logo-fb{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;flex-shrink:0}
-.exp-co{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
-.exp-co.cur{color:var(--teal)}
-.exp-title{font-size:1.1rem;font-weight:600}
-.exp-date{font-size:.76rem;color:var(--muted);white-space:nowrap}
-.exp-loc{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
-.exp-bul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
-.exp-bul li{color:var(--muted);font-size:.875rem;line-height:1.72;padding-left:1.1rem;position:relative}
-.exp-bul li::before{content:'▸';position:absolute;left:0;color:var(--purple);font-size:.65rem;top:.2rem}
-.exp-bul strong{color:var(--text)}
-.exp-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem}
-.etag{font-size:.68rem;font-weight:600;padding:.18rem .6rem;border-radius:4px;background:rgba(108,99,255,.09);color:#a29bff;border:1px solid rgba(108,99,255,.2)}
-
-/* SKILLS */
-#skills{background:var(--bg)}
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem}
-.sk-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:1.75rem;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .2s}
-.sk-card.vis{opacity:1;transform:none}
-.sk-card:hover{border-color:rgba(108,99,255,.38);transform:translateY(-4px)}
-.sk-icon{font-size:1.75rem;margin-bottom:.9rem}
-.sk-card h3{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
-.sk-card p{font-size:.83rem;color:var(--muted);line-height:1.7}
-
-/* ACHIEVEMENTS */
-#achievements{background:var(--bg2)}
-.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
-.ach-card{display:flex;gap:1rem;align-items:flex-start;background:var(--glass);border:1px solid var(--glass-b);border-radius:14px;padding:1.5rem;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,border-color .2s}
-.ach-card.vis{opacity:1;transform:none}
-.ach-card:hover{border-color:rgba(0,212,170,.3)}
-.ach-lottie{width:52px;height:52px;flex-shrink:0}
-.ach-icon-css{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
-.ach-card h3{font-size:.92rem;font-weight:700;margin-bottom:.3rem}
-.ach-card p{font-size:.81rem;color:var(--muted);line-height:1.65}
-
-/* EDUCATION */
-#education{background:var(--bg)}
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-@media(max-width:640px){.edu-grid{grid-template-columns:1fr}}
-.edu-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:2rem;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .2s,transform .2s}
-.edu-card.vis{opacity:1;transform:none}
-.edu-card:hover{border-color:rgba(108,99,255,.38);transform:translateY(-4px)!important}
-.edu-badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .65rem;border-radius:4px;margin-bottom:.85rem}
-.edu-b-iit{background:rgba(108,99,255,.14);color:var(--purple);border:1px solid rgba(108,99,255,.3)}
-.edu-b-s{background:rgba(0,212,170,.1);color:var(--teal);border:1px solid rgba(0,212,170,.3)}
-.edu-card h3{font-size:1.1rem;font-weight:600;margin-bottom:.4rem}
-.edu-card p{font-size:.86rem;color:var(--muted);line-height:1.7}
-.edu-year{font-size:.75rem;color:var(--purple);font-weight:600;margin-top:.5rem}
-
-/* CONTACT */
-#contact{background:var(--bg2);text-align:center}
-.contact-inner{max-width:580px;margin:0 auto}
-.contact-inner p{color:var(--muted);font-size:1.05rem;line-height:1.85;margin-bottom:2.5rem}
-.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+/* ─── CONTACT ─── */
+#contact {
+  padding: 7rem 5%; text-align: center;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,92,246,.06), transparent 70%);
+}
+.contact-inner { max-width: 560px; margin: 0 auto; }
+.contact-inner p { color: var(--muted); font-size: 1.05rem; line-height: 1.85; margin-bottom: 2.5rem; }
+.contact-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.btn-mag {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .85rem 2rem; border-radius: 12px; font-size: .9rem; font-weight: 600;
+  text-decoration: none; transition: transform .15s, box-shadow .15s;
+  position: relative; will-change: transform;
+}
+.btn-primary-mag {
+  background: linear-gradient(135deg, var(--purple), #4f46e5);
+  color: #fff; box-shadow: 0 4px 24px rgba(139,92,246,.35);
+}
+.btn-primary-mag:hover { box-shadow: 0 8px 40px rgba(139,92,246,.6); }
+.btn-ghost-mag {
+  background: var(--glass); color: var(--text);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(16px);
+}
+.btn-ghost-mag:hover { border-color: rgba(139,92,246,.4); }
 
 /* FOOTER */
-footer{text-align:center;padding:2rem 5%;color:var(--muted);font-size:.78rem;border-top:1px solid var(--faint)}
+footer {
+  text-align: center; padding: 2rem 5%; color: var(--muted);
+  font-size: .75rem; border-top: 1px solid rgba(255,255,255,.06); position: relative; z-index: 1;
+}
 
 /* SCROLLBAR */
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--faint);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cosmos); }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,.4); border-radius: 2px; }
+
+/* ENTRY ANIMS */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.fade-up.vis { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
 
+<!-- PLANET CURSOR -->
+<div id="cursor">
+  <div id="cursor-ring"></div>
+  <div id="cursor-body"></div>
+</div>
+
 <!-- PROGRESS -->
 <div id="prog"></div>
+
+<!-- STARS -->
+<canvas id="starfield"></canvas>
+
+<!-- NEBULA BLOBS -->
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+<div class="nebula n3"></div>
+<div class="nebula n4"></div>
 
 <!-- NAV -->
 <nav>
   <div class="nav-logo">AS</div>
   <ul class="nav-links">
+    <li><a href="#bento">Now</a></li>
     <li><a href="#meesho">Meesho</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Journey</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
+<!-- ─── HERO ─── -->
 <section id="hero">
-  <canvas id="particles-canvas"></canvas>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
   <div class="hero-c">
-    <div class="eyebrow"><span></span>Product Manager · Palo Alto, CA</div>
-    <h1 class="hero-h">Hi, I'm<br><em>Abhinav Sharma</em></h1>
-    <p class="hero-sub">
-      I build products that move the needle — from <strong>0→1 fintech platforms</strong> to
-      <strong>agentic AI commerce</strong>. Currently PM2 at Quince ($10B D2C). IIT Kharagpur alumni.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-p" href="#meesho">View Featured Work</a>
-      <a class="btn btn-g" href="mailto:abhiengg.98@gmail.com">Get in Touch</a>
+    <div class="hero-eyebrow"><span></span>Product Manager · Palo Alto, CA</div>
+    <h1 class="hero-name">
+      Hi, I'm<br><em>Abhinav Sharma</em>
+    </h1>
+    <div class="role-ticker">
+      <span>✦</span>
+      <div class="role-track" id="role-track">
+        <div class="role-word">Growth PM</div>
+        <div class="role-word">0→1 Builder</div>
+        <div class="role-word">IIT Kharagpur</div>
+        <div class="role-word">Beatboxer</div>
+        <div class="role-word">AI Tinkerer</div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><span class="stat-n" data-target="1.5" data-suffix="B+" data-prefix="$">$0B</span><span class="stat-l">Lending AUM</span></div>
-      <div><span class="stat-n" data-target="10" data-suffix="M+" data-prefix="">0M</span><span class="stat-l">Users Served</span></div>
-      <div><span class="stat-n" data-target="800" data-suffix="M" data-prefix="$">$0M</span><span class="stat-l">Ad Spend Managed</span></div>
-      <div><span class="stat-n" data-target="5" data-suffix="+" data-prefix="">0+</span><span class="stat-l">Years in Product</span></div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat-pill glass-shimmer"><span class="stat-n" data-target="1.5" data-suffix="B+" data-prefix="$">$0</span><span class="stat-l">Lending AUM</span></div>
+      <div class="stat-pill glass-shimmer"><span class="stat-n" data-target="10" data-suffix="M+" data-prefix="">0</span><span class="stat-l">Users Reached</span></div>
+      <div class="stat-pill glass-shimmer"><span class="stat-n" data-target="800" data-suffix="M" data-prefix="$">$0</span><span class="stat-l">Ad Spend Managed</span></div>
+      <div class="stat-pill glass-shimmer"><span class="stat-n" data-target="5" data-suffix="+" data-prefix="">0</span><span class="stat-l">Years Building</span></div>
     </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    <span>Scroll</span>
   </div>
 </section>
 
 <!-- TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-track" id="ticker-track">
-    <span class="ticker-item">Growth PM <span>✦</span></span>
-    <span class="ticker-item">GenAI Products <span>✦</span></span>
-    <span class="ticker-item">Fintech <span>✦</span></span>
-    <span class="ticker-item">D2C Commerce <span>✦</span></span>
-    <span class="ticker-item">User Research <span>✦</span></span>
-    <span class="ticker-item">A/B Testing <span>✦</span></span>
-    <span class="ticker-item">ML Underwriting <span>✦</span></span>
-    <span class="ticker-item">0→1 Builder <span>✦</span></span>
-    <span class="ticker-item">Figma <span>✦</span></span>
-    <span class="ticker-item">Tableau <span>✦</span></span>
-    <span class="ticker-item">Performance Marketing <span>✦</span></span>
-    <span class="ticker-item">IIT Kharagpur <span>✦</span></span>
-    <span class="ticker-item">Growth PM <span>✦</span></span>
-    <span class="ticker-item">GenAI Products <span>✦</span></span>
-    <span class="ticker-item">Fintech <span>✦</span></span>
-    <span class="ticker-item">D2C Commerce <span>✦</span></span>
-    <span class="ticker-item">User Research <span>✦</span></span>
-    <span class="ticker-item">A/B Testing <span>✦</span></span>
-    <span class="ticker-item">ML Underwriting <span>✦</span></span>
-    <span class="ticker-item">0→1 Builder <span>✦</span></span>
-    <span class="ticker-item">Figma <span>✦</span></span>
-    <span class="ticker-item">Tableau <span>✦</span></span>
-    <span class="ticker-item">Performance Marketing <span>✦</span></span>
-    <span class="ticker-item">IIT Kharagpur <span>✦</span></span>
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span class="ti">Growth PM <span class="ti-dot"></span></span>
+    <span class="ti">GenAI Products <span class="ti-dot"></span></span>
+    <span class="ti">Fintech <span class="ti-dot"></span></span>
+    <span class="ti">D2C Commerce <span class="ti-dot"></span></span>
+    <span class="ti">User Research <span class="ti-dot"></span></span>
+    <span class="ti">ML Underwriting <span class="ti-dot"></span></span>
+    <span class="ti">0→1 Builder <span class="ti-dot"></span></span>
+    <span class="ti">Figma <span class="ti-dot"></span></span>
+    <span class="ti">Tableau <span class="ti-dot"></span></span>
+    <span class="ti">Performance Marketing <span class="ti-dot"></span></span>
+    <span class="ti">IIT Kharagpur <span class="ti-dot"></span></span>
+    <span class="ti">Growth PM <span class="ti-dot"></span></span>
+    <span class="ti">GenAI Products <span class="ti-dot"></span></span>
+    <span class="ti">Fintech <span class="ti-dot"></span></span>
+    <span class="ti">D2C Commerce <span class="ti-dot"></span></span>
+    <span class="ti">User Research <span class="ti-dot"></span></span>
+    <span class="ti">ML Underwriting <span class="ti-dot"></span></span>
+    <span class="ti">0→1 Builder <span class="ti-dot"></span></span>
+    <span class="ti">Figma <span class="ti-dot"></span></span>
+    <span class="ti">Tableau <span class="ti-dot"></span></span>
+    <span class="ti">Performance Marketing <span class="ti-dot"></span></span>
+    <span class="ti">IIT Kharagpur <span class="ti-dot"></span></span>
   </div>
 </div>
 
-<!-- MEESHO SPOTLIGHT -->
-<section id="meesho">
-  <!-- Decorative gradient blobs -->
-  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
-    <div style="position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,114,.12),transparent 70%);top:-200px;right:-200px;filter:blur(60px)"></div>
-    <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(155,47,247,.1),transparent 70%);bottom:-100px;left:10%;filter:blur(60px)"></div>
+<!-- ─── BENTO ─── -->
+<section id="bento">
+  <div class="bento-grid">
+
+    <!-- CURRENT ROLE -->
+    <div class="b-role glass-shimmer fade-up">
+      <div>
+        <div class="role-live"><div class="live-dot"></div>Current Role</div>
+        <div class="role-company">
+          <img class="role-co-logo" src="https://icon.horse/icon/quince.com" alt="Quince"
+               onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+          <div class="role-co-fb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);display:none">Q</div>
+          <div>
+            <div class="role-co-name">Quince · Palo Alto, CA</div>
+          </div>
+        </div>
+        <div class="role-title">Product Manager 2</div>
+        <div class="role-loc">Oct 2025 – Present · $10B D2C</div>
+        <div class="role-tags" style="margin-top:1.25rem">
+          <span class="rtag">Agentic AI</span>
+          <span class="rtag">ChatGPT Commerce</span>
+          <span class="rtag">$800M Ad Spend</span>
+          <span class="rtag">20% ROAS↑</span>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <div style="font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.5rem">Impact at Quince</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:.3rem"><span>ROAS via AI Automation</span><span style="color:var(--cyan)">+20%</span></div>
+            <div style="height:3px;background:rgba(6,182,212,.12);border-radius:2px"><div class="prog-fill" data-w="75" style="height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:2px;width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1)"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:.3rem"><span>Agentic Checkout Coverage</span><span style="color:var(--cyan)">Live</span></div>
+            <div style="height:3px;background:rgba(6,182,212,.12);border-radius:2px"><div class="prog-fill" data-w="60" style="height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:2px;width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RADAR CHART -->
+    <div class="b-radar fade-up">
+      <div class="radar-title">Skill Radar</div>
+      <div class="radar-wrap">
+        <svg class="radar-svg" viewBox="0 0 220 220">
+          <defs>
+            <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(139,92,246,.3)"/>
+              <stop offset="100%" stop-color="rgba(139,92,246,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- Grid rings -->
+          <polygon class="radar-grid" points="110,43 163,71 163,139 110,167 57,139 57,71"/>
+          <polygon class="radar-grid" points="110,65 145,83 145,127 110,145 75,127 75,83" style="opacity:.6"/>
+          <polygon class="radar-grid" points="110,87 127,96 127,114 110,123 93,114 93,96" style="opacity:.4"/>
+          <!-- Axes -->
+          <line class="radar-axis" x1="110" y1="110" x2="110" y2="32"/>
+          <line class="radar-axis" x1="110" y1="110" x2="172" y2="68"/>
+          <line class="radar-axis" x1="110" y1="110" x2="172" y2="152"/>
+          <line class="radar-axis" x1="110" y1="110" x2="110" y2="188"/>
+          <line class="radar-axis" x1="110" y1="110" x2="48" y2="152"/>
+          <line class="radar-axis" x1="110" y1="110" x2="48" y2="68"/>
+          <!-- Filled area (animates in via JS) -->
+          <polygon class="radar-area" id="radar-poly" points="110,110 110,110 110,110 110,110 110,110 110,110"/>
+          <!-- Dots -->
+          <circle id="rd0" class="radar-dot" cx="110" cy="110" r="4"/>
+          <circle id="rd1" class="radar-dot" cx="110" cy="110" r="4"/>
+          <circle id="rd2" class="radar-dot" cx="110" cy="110" r="4"/>
+          <circle id="rd3" class="radar-dot" cx="110" cy="110" r="4"/>
+          <circle id="rd4" class="radar-dot" cx="110" cy="110" r="4"/>
+          <circle id="rd5" class="radar-dot" cx="110" cy="110" r="4"/>
+          <!-- Labels -->
+          <text class="radar-label" x="110" y="24" text-anchor="middle">Growth</text>
+          <text class="radar-label" x="182" y="65" text-anchor="start">AI / ML</text>
+          <text class="radar-label" x="182" y="160" text-anchor="start">Design</text>
+          <text class="radar-label" x="110" y="204" text-anchor="middle">Data</text>
+          <text class="radar-label" x="38" y="160" text-anchor="end">Fintech</text>
+          <text class="radar-label" x="38" y="65" text-anchor="end">Leadership</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- MEESHO TEASER -->
+    <div class="b-meesho glass-shimmer fade-up" onclick="document.getElementById('meesho').scrollIntoView({behavior:'smooth'})">
+      <div>
+        <div class="bm-label">Featured Work ↘</div>
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem">
+          <img style="width:28px;height:28px;border-radius:8px;object-fit:contain;background:#fff;padding:2px" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none'">
+          <div class="bm-title">Meesho<br>Growth PM</div>
+        </div>
+      </div>
+      <div>
+        <div class="bm-bar-wrap">
+          <div class="bm-bar-label"><span>DAU/MAU Uplift</span><span>3%+</span></div>
+          <div class="bm-bar-track"><div class="bm-bar-fill" data-w="72"></div></div>
+        </div>
+        <div class="bm-bar-wrap" style="margin-top:.6rem">
+          <div class="bm-bar-label"><span>GMV via Push Notifs</span><span>4%+</span></div>
+          <div class="bm-bar-track"><div class="bm-bar-fill" data-w="82"></div></div>
+        </div>
+      </div>
+      <div class="bm-arrow">↗</div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="b-ach fade-up">
+      <div class="ach-title">Recognition</div>
+      <div class="ach-items">
+        <div class="ach-item">
+          <div class="ach-badge" style="background:rgba(245,158,11,.12)">🏆</div>
+          <div class="ach-item-text"><strong>INAE Fellowship — 1st Prize</strong>₹1L · National recognition</div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-badge" style="background:rgba(139,92,246,.12)">🤖</div>
+          <div class="ach-item-text"><strong>GenAI Hackathon Semi-finalist</strong>48 hrs → 15 min (99.5% faster)</div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-badge" style="background:rgba(6,182,212,.12)">🎓</div>
+          <div class="ach-item-text"><strong>KVPY Fellowship</strong>Govt of India science fellowship</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANIES -->
+    <div class="b-cos fade-up">
+      <div class="cos-label">Companies</div>
+      <div style="overflow:hidden">
+        <div class="co-track">
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/quince.com" alt="Quince" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);display:none">Q</div><span class="co-name">Quince</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none">M</div><span class="co-name">Meesho</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/zetapp.in" alt="ZET" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none">Z</div><span class="co-name">ZET</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/navi.com" alt="Navi" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none">N</div><span class="co-name">Navi</span></div>
+          <div class="co-item"><div class="co-fb" style="background:linear-gradient(135deg,#1d3557,#457b9d)">G</div><span class="co-name">GLG</span></div>
+          <div class="co-item"><div class="co-fb" style="background:linear-gradient(135deg,#003087,#0052cc)">IIT</div><span class="co-name">IIT KGP</span></div>
+          <!-- Repeat for seamless loop -->
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/quince.com" alt="Quince" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);display:none">Q</div><span class="co-name">Quince</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none">M</div><span class="co-name">Meesho</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/zetapp.in" alt="ZET" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none">Z</div><span class="co-name">ZET</span></div>
+          <div class="co-item"><img class="co-logo" src="https://icon.horse/icon/navi.com" alt="Navi" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="co-fb" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none">N</div><span class="co-name">Navi</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="b-edu fade-up">
+      <div class="edu-uni">Education</div>
+      <div class="edu-name">IIT Kharagpur</div>
+      <div class="edu-meta">Integrated Masters & Bachelors · 2016–2021<br>Highest graded Master's Thesis<br>JEE Advanced Rank <strong style="color:var(--text)">4230</strong></div>
+      <div class="edu-badges">
+        <span class="edu-badge">Physics</span>
+        <span class="edu-badge">KVPY</span>
+        <span class="edu-badge">Mayo College</span>
+      </div>
+    </div>
+
+    <!-- FUN FACTS -->
+    <div class="b-fun fade-up">
+      <div class="fun-title">Beyond Work</div>
+      <div class="fun-items" id="fun-items">
+        <div class="fun-item active"><div class="fun-emoji">🎵</div><div class="fun-text">Professional beatboxer</div></div>
+        <div class="fun-item"><div class="fun-emoji">✍️</div><div class="fun-text">Writes poetry & sketches</div></div>
+        <div class="fun-item"><div class="fun-emoji">🏓</div><div class="fun-text">Inter-IIT Table Tennis player</div></div>
+        <div class="fun-item"><div class="fun-emoji">📰</div><div class="fun-text">Chief Editor · 50K+ readers</div></div>
+        <div class="fun-item"><div class="fun-emoji">🎙️</div><div class="fun-text">Ex-DebSoc Secretary, IIT KGP</div></div>
+      </div>
+    </div>
+
   </div>
+</section>
+
+<!-- ─── MEESHO SPOTLIGHT ─── -->
+<section id="meesho" style="padding:7rem 5% 0">
+  <div class="meesho-aura"></div>
+
+  <!-- SVG GRADIENTS FOR ARCS -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="arcGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F43F5E"/>
+        <stop offset="100%" stop-color="#C026D3"/>
+      </linearGradient>
+      <linearGradient id="arcGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C026D3"/>
+        <stop offset="100%" stop-color="#8B5CF6"/>
+      </linearGradient>
+      <linearGradient id="arcGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F43F5E"/>
+        <stop offset="100%" stop-color="#F97316"/>
+      </linearGradient>
+      <linearGradient id="arcGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8B5CF6"/>
+        <stop offset="100%" stop-color="#06B6D4"/>
+      </linearGradient>
+      <linearGradient id="gcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F43F5E"/>
+        <stop offset="100%" stop-color="#9B2FF7"/>
+      </linearGradient>
+      <linearGradient id="gcFill" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F43F5E" stop-opacity=".25"/>
+        <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <div style="position:relative;z-index:1">
-    <div class="s-label" style="--purple:var(--mp)">Featured</div>
+    <div class="s-label pink">Featured Work</div>
 
-    <div class="meesho-brand">
-      <div class="meesho-logo-wrap">
-        <img src="https://icon.horse/icon/meesho.com" alt="Meesho"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <span class="meesho-logo-fallback" style="display:none">M</span>
+    <div class="meesho-top">
+      <div class="meesho-identity">
+        <div class="meesho-logo-ring">
+          <div class="meesho-logo-box">
+            <img src="https://icon.horse/icon/meesho.com" alt="Meesho"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="meesho-logo-fb" style="display:none">M</span>
+          </div>
+        </div>
+        <div class="meesho-info">
+          <div class="meesho-co">Meesho</div>
+          <div class="meesho-role-title">Growth Product Manager</div>
+          <div class="meesho-tenure">Jul 2024 – Oct 2025 · Bengaluru</div>
+        </div>
       </div>
-      <div class="meesho-badge">
-        <strong>Meesho</strong>
-        <span>Growth PM · Jul 2024 – Oct 2025 · Bengaluru</span>
+      <div class="meesho-headline">
+        <p>Driving <em>10x growth</em> for India's<br>largest social commerce platform</p>
       </div>
     </div>
 
-    <p class="meesho-hl">Driving <em>10x growth</em> for India's largest<br>social commerce platform</p>
-
-    <div class="meesho-metrics" id="meesho-metrics">
-      <div class="m-metric">
-        <div class="m-metric-n" data-target="3" data-suffix="%+" data-prefix="">0%</div>
-        <div class="m-metric-l">DAU/MAU uplift via Offers — Meesho's fastest long-term mainstream bet</div>
+    <!-- ARC METRICS -->
+    <div class="meesho-arcs" id="meesho-arcs">
+      <div class="arc-card glass-shimmer">
+        <div class="arc-svg-wrap">
+          <svg class="arc-svg" viewBox="0 0 100 100">
+            <circle class="arc-track" cx="50" cy="50" r="40"/>
+            <circle class="arc-fill arc-fill-1" id="arc1" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="arc-center"><div class="arc-val">3%+</div><div class="arc-unit">uplift</div></div>
+        </div>
+        <div class="arc-label">DAU/MAU via Offers<br><strong style="color:var(--text)">Meesho's fastest mainstream bet</strong></div>
       </div>
-      <div class="m-metric">
-        <div class="m-metric-n" data-target="4" data-suffix="%+" data-prefix="">0%</div>
-        <div class="m-metric-l">GMV increase via Push Notification personalisation in under 6 months</div>
+      <div class="arc-card glass-shimmer">
+        <div class="arc-svg-wrap">
+          <svg class="arc-svg" viewBox="0 0 100 100">
+            <circle class="arc-track" cx="50" cy="50" r="40"/>
+            <circle class="arc-fill arc-fill-2" id="arc2" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="arc-center"><div class="arc-val">4%+</div><div class="arc-unit">GMV</div></div>
+        </div>
+        <div class="arc-label">via Push Notification<br><strong style="color:var(--text)">personalisation in 6 months</strong></div>
       </div>
-      <div class="m-metric">
-        <div class="m-metric-n" data-target="1" data-suffix="%+" data-prefix="">0%</div>
-        <div class="m-metric-l">NonMAU App Opens increase through re-engagement initiatives</div>
+      <div class="arc-card glass-shimmer">
+        <div class="arc-svg-wrap">
+          <svg class="arc-svg" viewBox="0 0 100 100">
+            <circle class="arc-track" cx="50" cy="50" r="40"/>
+            <circle class="arc-fill arc-fill-3" id="arc3" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="arc-center"><div class="arc-val">1%+</div><div class="arc-unit">opens</div></div>
+        </div>
+        <div class="arc-label">NonMAU App Opens<br><strong style="color:var(--text)">re-engagement at 0 CAC</strong></div>
       </div>
-      <div class="m-metric">
-        <div class="m-metric-n" data-target="7" data-suffix="-member" data-prefix="">0</div>
-        <div class="m-metric-l">Cross-functional pod anchored across Product, Business & Data</div>
+      <div class="arc-card glass-shimmer">
+        <div class="arc-svg-wrap">
+          <svg class="arc-svg" viewBox="0 0 100 100">
+            <circle class="arc-track" cx="50" cy="50" r="40"/>
+            <circle class="arc-fill arc-fill-4" id="arc4" cx="50" cy="50" r="40"/>
+          </svg>
+          <div class="arc-center"><div class="arc-val">7</div><div class="arc-unit">member pod</div></div>
+        </div>
+        <div class="arc-label">Cross-functional team<br><strong style="color:var(--text)">Product · Biz · Data</strong></div>
       </div>
     </div>
 
-    <div class="meesho-h-label">What I shipped ↗ scroll to explore</div>
+    <div class="meesho-h-label">What I shipped — scroll to explore →</div>
   </div>
 
   <!-- HORIZONTAL SCROLL -->
-  <div class="meesho-h-scroll" id="meesho-h-scroll">
-    <div class="meesho-h-inner" id="meesho-h-inner">
-      <div class="m-card">
-        <div class="m-card-num">01 / 05</div>
-        <div class="m-card-title">Offers Engine & Strategic Roadmap</div>
-        <div class="m-card-metric" data-target="3" data-suffix="%+" data-prefix="">3%+</div>
-        <div class="m-card-desc">Defined a 6-month strategic roadmap to drive DAU/MAU uplift via Offers, identifying core levers for habit creation and repeat purchase behavior. Became Meesho's fastest long-term bet to go mainstream — with strong early traction and cross-functional alignment.</div>
-        <div class="m-card-tags"><span class="m-tag">DAU/MAU</span><span class="m-tag">Roadmap</span><span class="m-tag">Offers</span><span class="m-tag">Growth</span></div>
+  <div class="mh-scroll" id="mh-scroll">
+    <div class="mh-inner" id="mh-inner">
+      <div class="mh-card glass-shimmer">
+        <div class="mh-num">01 / 05</div>
+        <div class="mh-title">Offers Engine & Strategic Roadmap</div>
+        <div class="mh-metric">3%+</div>
+        <div class="mh-desc">Defined a 6-month strategic roadmap driving DAU/MAU uplift via Offers. Identified core levers for habit creation and repeat purchase behavior. Became Meesho's fastest long-term bet to go mainstream.</div>
+        <div class="mh-tags"><span class="mh-tag">DAU/MAU</span><span class="mh-tag">Roadmap</span><span class="mh-tag">Offers</span><span class="mh-tag">Habit Creation</span></div>
       </div>
-      <div class="m-card">
-        <div class="m-card-num">02 / 05</div>
-        <div class="m-card-title">PN Personalisation & GMV Engine</div>
-        <div class="m-card-metric" data-target="4" data-suffix="%+" data-prefix="">4%+</div>
-        <div class="m-card-desc">Increased GMV via Push Notifications by 4%+ in under 6 months by improving DS-based personalisation, experience enhancements, and launching new use cases across the app's user communication surface.</div>
-        <div class="m-card-tags"><span class="m-tag">Push Notifications</span><span class="m-tag">GMV</span><span class="m-tag">DS Personalisation</span></div>
+      <div class="mh-card glass-shimmer">
+        <div class="mh-num">02 / 05</div>
+        <div class="mh-title">PN Personalisation & GMV Engine</div>
+        <div class="mh-metric">4%+</div>
+        <div class="mh-desc">Increased GMV via Push Notifications in under 6 months by building DS-based personalisation, experience enhancements, and launching new use cases across the user communication surface.</div>
+        <div class="mh-tags"><span class="mh-tag">Push Notifications</span><span class="mh-tag">GMV</span><span class="mh-tag">DS Models</span></div>
       </div>
-      <div class="m-card">
-        <div class="m-card-num">03 / 05</div>
-        <div class="m-card-title">NonMAU Re-engagement</div>
-        <div class="m-card-metric" data-target="1" data-suffix="%+" data-prefix="">1%+</div>
-        <div class="m-card-desc">Increased NonMAU App Opens by 1%+ by building targeted re-engagement flows for lapsed users — unlocking incremental GMV from a previously dormant segment at near-zero CAC.</div>
-        <div class="m-card-tags"><span class="m-tag">Retention</span><span class="m-tag">NonMAU</span><span class="m-tag">Re-engagement</span></div>
+      <div class="mh-card glass-shimmer">
+        <div class="mh-num">03 / 05</div>
+        <div class="mh-title">NonMAU Re-engagement</div>
+        <div class="mh-metric">1%+</div>
+        <div class="mh-desc">Increased NonMAU App Opens through targeted re-engagement flows for lapsed users — unlocking incremental GMV from a dormant segment at near-zero acquisition cost.</div>
+        <div class="mh-tags"><span class="mh-tag">Retention</span><span class="mh-tag">NonMAU</span><span class="mh-tag">0 CAC</span></div>
       </div>
-      <div class="m-card">
-        <div class="m-card-num">04 / 05</div>
-        <div class="m-card-title">User Segment Engine</div>
-        <div class="m-card-metric">∞</div>
-        <div class="m-card-desc">Built a real-time user segmentation platform enabling infinite cohorting across business and product charters. Gave the whole org the ability to run targeted experiments with surgical precision — from seller growth hacks to GenAI-backed comms.</div>
-        <div class="m-card-tags"><span class="m-tag">Segmentation</span><span class="m-tag">Real-time</span><span class="m-tag">Experimentation</span><span class="m-tag">SaaS</span></div>
+      <div class="mh-card glass-shimmer">
+        <div class="mh-num">04 / 05</div>
+        <div class="mh-title">User Segment Engine</div>
+        <div class="mh-metric">∞</div>
+        <div class="mh-desc">Built a real-time segmentation platform enabling infinite cohorting across business and product charters — from seller growth hacks to GenAI-backed communications, at surgical precision.</div>
+        <div class="mh-tags"><span class="mh-tag">Segmentation</span><span class="mh-tag">Real-time</span><span class="mh-tag">A/B Platform</span><span class="mh-tag">SaaS</span></div>
       </div>
-      <div class="m-card">
-        <div class="m-card-num">05 / 05</div>
-        <div class="m-card-title">GenAI-backed Communications</div>
-        <div class="m-card-metric">Gen<span style="font-size:1.8rem">AI</span></div>
-        <div class="m-card-desc">Launched AI-backed content and communications layer enabling personalised messaging at scale. Integrated GenAI for offer discovery, content creation, and conversion-optimised push messages — driving measurable GMV uplift.</div>
-        <div class="m-card-tags"><span class="m-tag">GenAI</span><span class="m-tag">Communications</span><span class="m-tag">Conversion</span></div>
+      <div class="mh-card glass-shimmer">
+        <div class="mh-num">05 / 05</div>
+        <div class="mh-title">GenAI-backed Communications</div>
+        <div class="mh-metric" style="font-size:2.8rem">GenAI</div>
+        <div class="mh-desc">Launched an AI-backed layer enabling personalised messaging at scale — offer discovery, content creation, and conversion-optimised push messages driving measurable GMV uplift.</div>
+        <div class="mh-tags"><span class="mh-tag">GenAI</span><span class="mh-tag">Personalisation</span><span class="mh-tag">Conversion</span></div>
       </div>
-      <!-- Trailing spacer card -->
       <div style="width:5vw;flex-shrink:0"></div>
     </div>
   </div>
 
-  <!-- Animated growth chart -->
-  <div class="meesho-chart-wrap" style="position:relative;z-index:1">
-    <div class="chart-label">GMV Growth Trajectory @ Meesho</div>
-    <svg class="growth-svg" viewBox="0 0 900 100" fill="none" xmlns="http://www.w3.org/2000/svg" id="growth-svg">
-      <defs>
-        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FF2D72"/><stop offset="100%" stop-color="#9B2FF7"/></linearGradient>
-        <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF2D72" stop-opacity=".3"/><stop offset="100%" stop-color="#FF2D72" stop-opacity="0"/></linearGradient>
-      </defs>
-      <line x1="0" y1="25" x2="900" y2="25" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      <line x1="0" y1="55" x2="900" y2="55" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      <line x1="0" y1="85" x2="900" y2="85" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      <path class="chart-area-path" id="chart-area" d="M0 95 C50 90 100 85 150 80 C220 73 280 65 360 55 C440 45 520 32 600 24 C680 16 780 10 900 5 L900 100 L0 100 Z" fill="url(#cf)"/>
-      <path class="chart-line-path" id="chart-line" d="M0 95 C50 90 100 85 150 80 C220 73 280 65 360 55 C440 45 520 32 600 24 C680 16 780 10 900 5" stroke="url(#cg)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <circle class="chart-dot" id="chart-dot" cx="900" cy="5" r="5" fill="#9B2FF7"/>
+  <!-- GROWTH CHART -->
+  <div class="m-chart-wrap" style="position:relative;z-index:1">
+    <div class="m-chart-lbl">GMV Growth Trajectory</div>
+    <svg class="gchart" viewBox="0 0 900 80" fill="none" id="gchart">
+      <line x1="0" y1="20" x2="900" y2="20" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <line x1="0" y1="45" x2="900" y2="45" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <line x1="0" y1="70" x2="900" y2="70" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <path class="gc-area" id="gc-area" d="M0 78 C80 75 160 70 240 62 C320 54 420 40 520 28 C620 16 750 8 900 4 L900 80 L0 80 Z" fill="url(#gcFill)"/>
+      <path class="gc-line" id="gc-line" d="M0 78 C80 75 160 70 240 62 C320 54 420 40 520 28 C620 16 750 8 900 4" stroke="url(#gcGrad)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="gc-dot" id="gc-dot" cx="900" cy="4" r="5" fill="#9B2FF7"/>
     </svg>
   </div>
 </section>
 
-<!-- LOGOS STRIP -->
-<div class="logos-strip">
-  <div class="logos-track" id="logos-track">
-    <!-- set 1 -->
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/quince.com" alt="Quince" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#1a1a2e,#4a4a8a);display:none">Q</div>
-      <span class="logo-name">Quince</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none">M</div>
-      <span class="logo-name">Meesho</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/zetapp.in" alt="ZET" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none">Z</div>
-      <span class="logo-name">ZET</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/navi.com" alt="Navi" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none">N</div>
-      <span class="logo-name">Navi</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#1d3557,#457b9d)">G</div>
-      <span class="logo-name">GLG Consulting</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#003087,#0052cc)">IIT</div>
-      <span class="logo-name">IIT Kharagpur</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">R</div>
-      <span class="logo-name">RSM India</span>
-    </div>
-    <!-- set 2 (duplicate) -->
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/quince.com" alt="Quince" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#1a1a2e,#4a4a8a);display:none">Q</div>
-      <span class="logo-name">Quince</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none">M</div>
-      <span class="logo-name">Meesho</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/zetapp.in" alt="ZET" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none">Z</div>
-      <span class="logo-name">ZET</span>
-    </div>
-    <div class="logo-item">
-      <img class="logo-img" src="https://icon.horse/icon/navi.com" alt="Navi" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none">N</div>
-      <span class="logo-name">Navi</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#1d3557,#457b9d)">G</div>
-      <span class="logo-name">GLG Consulting</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#003087,#0052cc)">IIT</div>
-      <span class="logo-name">IIT Kharagpur</span>
-    </div>
-    <div class="logo-item">
-      <div class="logo-fallback" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">R</div>
-      <span class="logo-name">RSM India</span>
-    </div>
-  </div>
-</div>
+<!-- ─── EXPERIENCE CONSTELLATION ─── -->
+<section id="experience" class="s-pad">
+  <div class="s-label">Journey</div>
+  <h2 class="sh">The constellation<br>of roles</h2>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:-2rem;margin-bottom:2.5rem">Click any node to expand</p>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="s-label">About Me</div>
-  <h2 class="sh">Builder. Strategist.<br>Curious human.</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I take a <strong>deep interest in all aspects of the product</strong> — across legal, tech, marketing, design, consumer insights, business viability, strategy, competition, and macro conditions. Always trying to take my team, peers and the business to the next level.</p>
-      <p>My career spans <strong>fintech, D2C e-commerce, and growth</strong> — from scaling India's largest Account Aggregator UX to building agentic checkouts on ChatGPT. I've shipped 0→1 products, built ML-driven underwriting, and optimised $800M+ in ad budgets.</p>
-      <p>Outside work: making music, writing poems, sketching, talking to a lot of people. <strong>Professional beatboxer</strong>, Inter-IIT Table Tennis player, Chief Editor (50K+ monthly readers).</p>
-      <div class="pills">
-        <span class="pill pill-p">Growth PM</span><span class="pill pill-p">0→1 Builder</span><span class="pill pill-p">Fintech</span>
-        <span class="pill pill-t">GenAI</span><span class="pill pill-t">D2C Commerce</span><span class="pill pill-t">User Research</span>
-      </div>
-    </div>
-    <div class="about-aside">
-      <div class="aside-c">
-        <div class="aside-c-title">Currently</div>
-        <p>PM2 at <strong>Quince</strong> — a $10B D2C brand. Building agentic AI checkouts, managing $800M ad spend, driving 20% higher ROAS via automation.</p>
-      </div>
-      <div class="aside-c">
-        <div class="aside-c-title">Based In</div>
-        <p>Palo Alto, CA (previously Bengaluru, India)</p>
-      </div>
-      <div class="aside-c">
-        <div class="aside-c-title">Consulting</div>
-        <p>Expert POC for <strong>10+ VC & PE firms</strong> on AI/ML products, India's fintech & insurance landscape via GLG Consulting.</p>
-      </div>
-      <div class="aside-c">
-        <div class="aside-c-title">Education</div>
-        <p>Integrated Masters & Bachelors from <strong>IIT Kharagpur</strong>. Highest-graded Master's Thesis. JEE Advanced Rank 4230.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="constellation-wrap" id="cst-wrap">
+    <div class="cst-node-list">
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="s-label">Experience</div>
-  <h2 class="sh">Where I've built<br>& what I've shipped</h2>
-  <div class="timeline">
-    <div class="tl-line" id="tl-line"></div>
-
-    <!-- Quince -->
-    <div class="tl-item">
-      <div class="tl-dot cur"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <img class="exp-logo" src="https://icon.horse/icon/quince.com" alt="Quince" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);display:none">Q</div>
-              <div class="exp-co cur">Quince — Palo Alto, CA</div>
-            </div>
-            <div class="exp-title">Product Manager 2</div>
-            <div class="exp-loc">Oct 2025 – Present</div>
+      <!-- QUINCE -->
+      <div class="cst-node" data-id="quince" onclick="toggleNode(this)">
+        <div class="cst-orb-wrap">
+          <div class="cst-orb orb-lg glass-shimmer" style="background:linear-gradient(135deg,rgba(6,182,212,.3),rgba(139,92,246,.2));border:1px solid rgba(6,182,212,.45);box-shadow:0 0 20px rgba(6,182,212,.3)">
+            <img class="cst-node-logo" src="https://icon.horse/icon/quince.com" alt="Q" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+            <div class="cst-node-fb" style="background:linear-gradient(135deg,#1a1a2e,#6c63ff);display:none;width:100%;height:100%">Q</div>
           </div>
-          <span class="exp-date" style="color:var(--teal);font-weight:600">Current</span>
+          <div class="cst-line"></div>
         </div>
-        <ul class="exp-bul">
-          <li>Built <strong>agentic AI checkouts on ChatGPT</strong> and Stripe integrations for Quince, a $10B D2C powerhouse.</li>
-          <li>Owned one of America's largest <strong>Meta, Google, TikTok & Pinterest ad accounts</strong> — performance marketing and creator ads at scale.</li>
-          <li>Leveraged AI, ML & DS to optimise <strong>$800M+ ad spend budgets</strong>, yielding up to <strong>20% higher ROAS</strong> via automation across budget & content creation.</li>
-        </ul>
-        <div class="exp-tags"><span class="etag">Agentic AI</span><span class="etag">ChatGPT</span><span class="etag">Performance Marketing</span><span class="etag">D2C</span></div>
-      </div>
-    </div>
-
-    <!-- Meesho -->
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="exp-card" style="border-color:rgba(255,45,114,.25)">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <img class="exp-logo" src="https://icon.horse/icon/meesho.com" alt="Meesho" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none">M</div>
-              <div class="exp-co" style="color:var(--mp)">Meesho — Bengaluru</div>
+        <div class="cst-content">
+          <div style="display:flex;align-items:center;gap:.6rem">
+            <div class="cst-co" style="color:var(--cyan)">Quince</div>
+            <span style="font-size:.6rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399;padding:.15rem .5rem;border-radius:100px;font-weight:700;letter-spacing:.08em">LIVE</span>
+          </div>
+          <div class="cst-title">Product Manager 2</div>
+          <div class="cst-date">Oct 2025 – Present · Palo Alto, CA</div>
+          <div class="cst-card" id="card-quince">
+            <div class="cst-card-inner">
+              <ul class="cst-bul">
+                <li>Built <strong>agentic AI checkouts on ChatGPT</strong> + Stripe integrations for a $10B D2C brand.</li>
+                <li>Owned America's largest <strong>Meta, Google, TikTok & Pinterest ad accounts</strong>.</li>
+                <li>AI/ML/DS-driven $800M+ spend optimisation — <strong>20% higher ROAS</strong> via automation.</li>
+              </ul>
+              <div class="cst-etags"><span class="cetag">Agentic AI</span><span class="cetag">D2C</span><span class="cetag">Performance Marketing</span><span class="cetag">$800M Budget</span></div>
             </div>
-            <div class="exp-title">Growth Product Manager</div>
-            <div class="exp-loc">Jul 2024 – Oct 2025 · 1 yr 4 mos</div>
+          </div>
+          <div class="cst-toggle"><span class="toggle-arrow">▶</span> <span class="toggle-label">Expand</span></div>
+        </div>
+      </div>
+
+      <!-- MEESHO -->
+      <div class="cst-node" data-id="meesho" onclick="toggleNode(this)">
+        <div class="cst-orb-wrap">
+          <div class="cst-orb orb-lg glass-shimmer" style="background:linear-gradient(135deg,rgba(244,63,94,.25),rgba(155,47,247,.2));border:1px solid rgba(244,63,94,.4);box-shadow:0 0 20px rgba(244,63,94,.25)">
+            <img class="cst-node-logo" src="https://icon.horse/icon/meesho.com" alt="M" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+            <div class="cst-node-fb" style="background:linear-gradient(135deg,#FF2D72,#9B2FF7);display:none;width:100%;height:100%">M</div>
+          </div>
+          <div class="cst-line"></div>
+        </div>
+        <div class="cst-content">
+          <div class="cst-co" style="color:var(--pink)">Meesho</div>
+          <div class="cst-title">Growth Product Manager</div>
+          <div class="cst-date">Jul 2024 – Oct 2025 · Bengaluru · 1 yr 4 mos</div>
+          <div class="cst-card" id="card-meesho">
+            <div class="cst-card-inner" style="border-color:rgba(244,63,94,.2)">
+              <ul class="cst-bul">
+                <li><strong>3%+ DAU/MAU uplift</strong> via Offers — Meesho's fastest long-term mainstream bet.</li>
+                <li><strong>4%+ GMV increase</strong> via Push Notification personalisation in under 6 months.</li>
+                <li>Built <strong>User Segment Engine</strong> for real-time infinite cohorting; NonMAU opens +1%+.</li>
+                <li>Pod anchor for <strong>7-member cross-functional team</strong> across Product, Biz & Data.</li>
+              </ul>
+              <div class="cst-etags"><span class="cetag" style="color:rgba(253,164,175,.85);background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.2)">Growth</span><span class="cetag" style="color:rgba(253,164,175,.85);background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.2)">Offers</span><span class="cetag" style="color:rgba(253,164,175,.85);background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.2)">GenAI Comms</span><span class="cetag" style="color:rgba(253,164,175,.85);background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.2)">A/B Platform</span></div>
+            </div>
+          </div>
+          <div class="cst-toggle"><span class="toggle-arrow">▶</span> <span class="toggle-label">Expand</span></div>
+        </div>
+      </div>
+
+      <!-- ZET -->
+      <div class="cst-node" data-id="zet" onclick="toggleNode(this)">
+        <div class="cst-orb-wrap">
+          <div class="cst-orb orb-md glass-shimmer" style="background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(29,78,216,.15));border:1px solid rgba(6,182,212,.25)">
+            <img class="cst-node-logo" src="https://icon.horse/icon/zetapp.in" alt="Z" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+            <div class="cst-node-fb" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none;width:100%;height:100%">Z</div>
+          </div>
+          <div class="cst-line"></div>
+        </div>
+        <div class="cst-content">
+          <div class="cst-co" style="color:var(--cyan)">ZET (OneCode)</div>
+          <div class="cst-title">Senior Product Manager – Growth</div>
+          <div class="cst-date">Mar 2024 – Jun 2024 · 4 mos</div>
+          <div class="cst-card" id="card-zet">
+            <div class="cst-card-inner">
+              <ul class="cst-bul">
+                <li>Launched Zet's <strong>B2C app → 40%+ CM1 uptick</strong>.</li>
+                <li>Built gamified onboarding for credit cards; seeded user research culture org-wide.</li>
+              </ul>
+              <div class="cst-etags"><span class="cetag">B2C</span><span class="cetag">Gamification</span><span class="cetag">Fintech</span></div>
+            </div>
+          </div>
+          <div class="cst-toggle"><span class="toggle-arrow">▶</span> <span class="toggle-label">Expand</span></div>
+        </div>
+      </div>
+
+      <!-- NAVI -->
+      <div class="cst-node" data-id="navi" onclick="toggleNode(this)">
+        <div class="cst-orb-wrap">
+          <div class="cst-orb orb-lg glass-shimmer" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(249,115,22,.15));border:1px solid rgba(245,158,11,.35);box-shadow:0 0 18px rgba(245,158,11,.15)">
+            <img class="cst-node-logo" src="https://icon.horse/icon/navi.com" alt="N" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+            <div class="cst-node-fb" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none;width:100%;height:100%">N</div>
+          </div>
+          <div class="cst-line"></div>
+        </div>
+        <div class="cst-content">
+          <div class="cst-co" style="color:var(--gold)">Navi Technologies</div>
+          <div class="cst-title">PM → APM → Graduate Trainee</div>
+          <div class="cst-date">Jun 2021 – Jan 2024 · 2 yrs 8 mos · Bengaluru</div>
+          <div class="cst-card" id="card-navi">
+            <div class="cst-card-inner">
+              <ul class="cst-bul">
+                <li><strong>Navi Edge (0→1):</strong> Lending on PhonePe & Swiggy — <strong>3x+ click-to-disbursal, 50%+ CAC reduction</strong>, ₹2,000Cr+ AUM in 2 months.</li>
+                <li>Built <strong>India's largest Account Aggregator UX</strong> — 50K users/day, ₹50Cr+ disbursals/month, appreciated by Govt & banks.</li>
+                <li><strong>Health Insurance 15x</strong> (10K → 1.5L+) at 0 CAC — industry-first features drove 65%+ sales.</li>
+                <li><strong>D0 churn −18%</strong> in month one; DTU/DAU +20%; Login-to-Disbursal +15%.</li>
+              </ul>
+              <div class="cst-etags"><span class="cetag">Lending</span><span class="cetag">Health Insurance</span><span class="cetag">Account Aggregator</span><span class="cetag">ML Underwriting</span><span class="cetag">KYC</span><span class="cetag">Growth</span></div>
+            </div>
+          </div>
+          <div class="cst-toggle"><span class="toggle-arrow">▶</span> <span class="toggle-label">Expand</span></div>
+        </div>
+      </div>
+
+      <!-- GLG + EARLIER -->
+      <div class="cst-node" data-id="glg" onclick="toggleNode(this)">
+        <div class="cst-orb-wrap">
+          <div class="cst-orb orb-sm glass-shimmer" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2)">
+            <div class="cst-node-fb" style="background:linear-gradient(135deg,#1d3557,#457b9d);width:100%;height:100%">G</div>
           </div>
         </div>
-        <ul class="exp-bul">
-          <li>Defined a 6-month strategic roadmap driving <strong>3%+ DAU/MAU uplift</strong> via Offers — unlocking multi-fold GMV.</li>
-          <li>Increased GMV via Push Notifications by <strong>4%+ in under 6 months</strong> through DS-based personalisation and new use cases.</li>
-          <li>Increased NonMAU App Opens by <strong>1%+</strong>; built User Segment Engine for real-time experimentation with infinite cohorting.</li>
-          <li>Pod anchor for a <strong>7-member cross-functional team</strong> across Product, Business & Data.</li>
-        </ul>
-        <div class="exp-tags"><span class="etag" style="background:rgba(255,45,114,.1);color:rgba(255,150,180,.9);border-color:rgba(255,45,114,.2)">Growth</span><span class="etag" style="background:rgba(255,45,114,.1);color:rgba(255,150,180,.9);border-color:rgba(255,45,114,.2)">Offers</span><span class="etag" style="background:rgba(255,45,114,.1);color:rgba(255,150,180,.9);border-color:rgba(255,45,114,.2)">GenAI Comms</span><span class="etag" style="background:rgba(255,45,114,.1);color:rgba(255,150,180,.9);border-color:rgba(255,45,114,.2)">A/B Testing</span></div>
-      </div>
-    </div>
-
-    <!-- ZET -->
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <img class="exp-logo" src="https://icon.horse/icon/zetapp.in" alt="ZET" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#0052cc,#00b4d8);display:none">Z</div>
-              <div class="exp-co">ZET (Previously OneCode) — Bengaluru</div>
+        <div class="cst-content">
+          <div class="cst-co">GLG Consulting · ICMR · RSM India</div>
+          <div class="cst-title">Consultant / Research Associate</div>
+          <div class="cst-date">2018 – Present (part-time)</div>
+          <div class="cst-card" id="card-glg">
+            <div class="cst-card-inner">
+              <ul class="cst-bul">
+                <li>Expert POC for <strong>10+ VC & PE firms</strong> on AI/ML, fintech & insurance (GLG).</li>
+                <li>ICMR: Mindfulness Interventions via occupational psychology at pan-India scale.</li>
+                <li>RSM India: Published white paper on Optimising Indian Export/Import Logistics.</li>
+              </ul>
+              <div class="cst-etags"><span class="cetag">VC Advisory</span><span class="cetag">Research</span><span class="cetag">Supply Chain</span></div>
             </div>
-            <div class="exp-title">Senior Product Manager – Growth</div>
-            <div class="exp-loc">Mar 2024 – Jun 2024 · 4 mos</div>
           </div>
+          <div class="cst-toggle"><span class="toggle-arrow">▶</span> <span class="toggle-label">Expand</span></div>
         </div>
-        <ul class="exp-bul">
-          <li>Launched Zet's <strong>B2C app, leading to 40%+ CM1 uptick</strong>. Built gamified onboarding for credit cards.</li>
-          <li>Set up a culture of user research and problem-first mindset across the org via multiple practices.</li>
-        </ul>
-        <div class="exp-tags"><span class="etag">B2C</span><span class="etag">Gamification</span><span class="etag">Fintech</span></div>
       </div>
-    </div>
 
-    <!-- Navi -->
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <img class="exp-logo" src="https://icon.horse/icon/navi.com" alt="Navi" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#ff6b35,#f7c948);display:none">N</div>
-              <div class="exp-co">Navi Technologies — Bengaluru</div>
-            </div>
-            <div class="exp-title">Product Manager (→ from APM → Graduate Trainee)</div>
-            <div class="exp-loc">Jun 2021 – Jan 2024 · 2 yrs 8 mos</div>
-          </div>
-        </div>
-        <ul class="exp-bul">
-          <li><strong>Navi Edge (0→1):</strong> Enabled lending on PhonePe & Swiggy — <strong>3x+ Ad click-to-Disbursal uplift, 50%+ CAC reduction</strong>. ₹2,000 Cr+ monthly AUM in 2 months.</li>
-          <li>Built <strong>India's largest Account Aggregator experience</strong> in 2023 — underwriting 50K users/day; drove ₹50 Cr+ disbursals/month & 10%+ approval rate jump. Appreciated by Govt bodies & banks.</li>
-          <li>Increased Login-to-Disbursal by <strong>15%+</strong>; boosted Video KYC conversion by 12%+; grew ticket size by 3.5%.</li>
-          <li><strong>Health Insurance:</strong> Scaled user base <strong>15x (10K → 1.5L+)</strong> at 0 CAC. Launched industry-first features — 65%+ sales impact, +16% retention, +24 NPS.</li>
-          <li><strong>Growth:</strong> Reduced D0 app churn by <strong>18%+</strong> in month one; 20% increase in DTU/DAU.</li>
-        </ul>
-        <div class="exp-tags"><span class="etag">Lending</span><span class="etag">Health Insurance</span><span class="etag">Account Aggregator</span><span class="etag">ML</span><span class="etag">KYC</span><span class="etag">Growth</span></div>
-      </div>
-    </div>
-
-    <!-- GLG -->
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#1d3557,#457b9d)">G</div>
-              <div class="exp-co">GLG Consulting (Part-time)</div>
-            </div>
-            <div class="exp-title">Consultant</div>
-            <div class="exp-loc">Oct 2023 – Present</div>
-          </div>
-        </div>
-        <ul class="exp-bul">
-          <li>Expert POC for <strong>10+ VC & PE firms</strong> on AI/ML products, India's fintech & insurance landscape.</li>
-          <li>Consulted PineLabs on KYC & Account Aggregator for Setu and Fave (Jan–Feb '23).</li>
-        </ul>
-        <div class="exp-tags"><span class="etag">VC Advisory</span><span class="etag">Fintech</span><span class="etag">AI/ML</span></div>
-      </div>
-    </div>
-
-    <!-- Earlier -->
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-co-row">
-              <div class="exp-logo-fb" style="background:linear-gradient(135deg,#1a5276,#2e86c1)">I</div>
-              <div class="exp-co">ICMR · RSM India · TrilliantDigital</div>
-            </div>
-            <div class="exp-title">Research Associate / Consultant / Content</div>
-            <div class="exp-loc">2018 – 2020</div>
-          </div>
-        </div>
-        <ul class="exp-bul">
-          <li><strong>ICMR:</strong> Built Mindfulness Intervention modules via occupational psychology for 18–27 age group at pan-India scale.</li>
-          <li><strong>RSM India:</strong> Published white paper on Optimising Logistics Costs in Indian Exports & Imports with RSM International.</li>
-        </ul>
-        <div class="exp-tags"><span class="etag">Research</span><span class="etag">Supply Chain</span><span class="etag">Policy</span></div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="s-label">Skills</div>
-  <h2 class="sh">What I bring<br>to the table</h2>
-  <div class="skills-grid">
-    <div class="sk-card"><div class="sk-icon">🚀</div><h3>Growth & Experimentation</h3><p>A/B testing, user segmentation, funnel optimisation, DAU/MAU growth, retention engineering, cohort analysis.</p></div>
-    <div class="sk-card"><div class="sk-icon">🤖</div><h3>AI / ML Product</h3><p>GenAI tools (Replit, Lovable), ML-driven underwriting, agentic workflows, DS-based personalisation, AI ad automation.</p></div>
-    <div class="sk-card"><div class="sk-icon">📊</div><h3>Data & Analytics</h3><p>Tableau, data-driven decision making, KPI definition, dashboarding, DS model collaboration, metric framing.</p></div>
-    <div class="sk-card"><div class="sk-icon">🎨</div><h3>Design & UX</h3><p>Figma, deep UX research (200+ users, 20+ experts), 0→1 experience design, conversion optimisation, NPS.</p></div>
-    <div class="sk-card"><div class="sk-icon">💳</div><h3>Fintech & Payments</h3><p>Lending, KYC, Account Aggregator, SEBI/MF regulations, health insurance, payments architecture in India.</p></div>
-    <div class="sk-card"><div class="sk-icon">🤝</div><h3>Stakeholder & Leadership</h3><p>Cross-functional team leadership, CEO office collaboration, VC/PE advisory, OKR setting, pod anchoring.</p></div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="s-label">Achievements</div>
-  <h2 class="sh">Awards, wins<br>& other fun stuff</h2>
-  <div class="ach-grid">
-    <div class="ach-card">
-      <div class="ach-lottie" id="lottie-trophy"></div>
-      <div><h3>INAE Fellowship — 1st Prize</h3><p>Designed a tech + business model for campus biogas plants. Awarded ₹1L & national recognition from the Indian National Academy of Engineering.</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-lottie" id="lottie-success"></div>
-      <div><h3>GenAI Hackathon Semi-finalist</h3><p>Built an AI health underwriter reducing TAT from 48 hrs to 15 minutes — <strong>99.5% faster</strong> — reaching the semi-finals.</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-icon-css" style="background:rgba(250,204,21,.1)">🎓</div>
-      <div><h3>KVPY Fellowship</h3><p>Kishore Vaigyanik Protsahan Yojana — national fellowship for top science students in India by the Government of India.</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-icon-css" style="background:rgba(0,212,170,.1)">🏅</div>
-      <div><h3>Maharani Gayatri Bhattacharya Scholarship</h3><p>Merit-based scholarship recognising academic excellence.</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-icon-css" style="background:rgba(108,99,255,.1)">🎵</div>
-      <div><h3>Professional Beatboxer & More</h3><p>Ex-DebSoc Secretary, Inter-IIT Table Tennis player, Chief Editor of a publication with 50K+ monthly readers at IIT Kharagpur.</p></div>
-    </div>
-    <div class="ach-card">
-      <div class="ach-icon-css" style="background:rgba(255,45,114,.1)">🏛️</div>
-      <div><h3>Government Recognition</h3><p>India's largest Account Aggregator UX at Navi was appreciated by Govt bodies & banks for enabling financial inclusion at scale.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="s-label">Education</div>
-  <h2 class="sh">Where it all began</h2>
-  <div class="edu-grid">
-    <div class="edu-card">
-      <div class="edu-badge edu-b-iit">IIT Kharagpur</div>
-      <h3>Indian Institute of Technology, Kharagpur</h3>
-      <p>Integrated Masters & Bachelors (5 Year Program)<br>Highest graded Master's Thesis. JEE Advanced Rank: <strong style="color:var(--text)">4230</strong></p>
-      <div class="edu-year">2016 – 2021</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-badge edu-b-s">Mayo College</div>
-      <h3>Mayo College, Ajmer</h3>
-      <p>High School — Sciences, Mathematics, English, Extra-Curriculars. One of India's premier boarding schools.</p>
-      <div class="edu-year">2010 – 2016</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
+<!-- ─── CONTACT ─── -->
 <section id="contact">
-  <div class="s-label">Contact</div>
   <div class="contact-inner">
-    <h2 class="sh">Let's build<br>something great</h2>
-    <p>Always open to interesting product conversations, advisory opportunities, or just a good chat.</p>
-    <div class="contact-links">
-      <a class="btn btn-p" href="mailto:abhiengg.98@gmail.com">✉ abhiengg.98@gmail.com</a>
-      <a class="btn btn-g" href="https://www.linkedin.com/in/itisabhinav" target="_blank" rel="noopener">↗ LinkedIn</a>
+    <div class="s-label" style="justify-content:center">Contact</div>
+    <h2 class="sh" style="text-align:center">Let's build<br>something great</h2>
+    <p>Open to product conversations, advisory, or just a good chat. Based in Palo Alto — always reachable.</p>
+    <div class="contact-btns">
+      <a class="btn-mag btn-primary-mag" href="mailto:abhiengg.98@gmail.com">✉ abhiengg.98@gmail.com</a>
+      <a class="btn-mag btn-ghost-mag" href="https://www.linkedin.com/in/itisabhinav" target="_blank" rel="noopener">↗ LinkedIn</a>
     </div>
   </div>
 </section>
 
-<footer><p>Abhinav Sharma · Product Manager · 2026</p></footer>
+<footer>
+  <p style="position:relative;z-index:1">Abhinav Sharma · Product Manager · 2026 · <a href="https://github.com/theabhinavsharma/portfolio" style="color:var(--purple);text-decoration:none">GitHub</a></p>
+</footer>
 
 <script>
+// ─── TOUCH DETECT ───
+if ('ontouchstart' in window) document.body.classList.add('touch-device');
+
+// ─── PLANET CURSOR ───
+const cur = document.getElementById('cursor');
+const curBody = document.getElementById('cursor-body');
+const curRing = document.getElementById('cursor-ring');
+let mx = 0, my = 0, cx = 0, cy = 0;
+let curSection = 'default';
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  spawnParticle(e.clientX, e.clientY);
+}, { passive: true });
+
+function animCursor() {
+  cx += (mx - cx) * .13;
+  cy += (my - cy) * .13;
+  cur.style.left = cx + 'px';
+  cur.style.top  = cy + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+let lastPt = 0;
+function spawnParticle(x, y) {
+  const now = Date.now();
+  if (now - lastPt < 40) return;
+  lastPt = now;
+  const p = document.createElement('div');
+  p.className = 'cparticle';
+  const s = Math.random() * 5 + 2;
+  const angle = Math.random() * Math.PI * 2;
+  const dist = Math.random() * 45 + 10;
+  p.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;--dx:${Math.cos(angle)*dist}px;--dy:${Math.sin(angle)*dist}px`;
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 720);
+}
+
+// Cursor state changes
+document.querySelectorAll('a,button,.bento-card,.b-meesho,.arc-card,.mh-card,.cst-node,.stat-pill,.btn-mag').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('hover'));
+});
+document.addEventListener('mousedown', () => cur.classList.add('click'));
+document.addEventListener('mouseup',   () => cur.classList.remove('click'));
+
+// Meesho pink cursor
+const meeshoSection = document.getElementById('meesho');
+const observer_cursor = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) cur.classList.add('meesho');
+    else cur.classList.remove('meesho');
+  });
+}, { threshold: .1 });
+observer_cursor.observe(meeshoSection);
+
 // ─── SCROLL PROGRESS ───
 const prog = document.getElementById('prog');
 window.addEventListener('scroll', () => {
-  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
-  prog.style.width = pct + '%';
+  prog.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
 }, { passive: true });
 
-// ─── PARTICLES CANVAS ───
+// ─── STARFIELD ───
 (function() {
-  const c = document.getElementById('particles-canvas');
+  const c = document.getElementById('starfield');
   const ctx = c.getContext('2d');
-  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  let W, H;
+  function resize() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
   resize();
   window.addEventListener('resize', resize);
-  const pts = Array.from({ length: 55 }, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    vx: (Math.random() - .5) * .4,
-    vy: (Math.random() - .5) * .4,
-    r: Math.random() * 1.8 + .5,
-    a: Math.random() * .35 + .05
+
+  // Two star layers
+  const starsA = Array.from({length:180}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.2 + .2,
+    a: Math.random() * .6 + .1,
+    tw: Math.random() * 4000 + 2000,
+    t0: Math.random() * 5000,
   }));
-  function draw() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    pts.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > c.width) p.vx *= -1;
-      if (p.y < 0 || p.y > c.height) p.vy *= -1;
+  const starsB = Array.from({length:50}, () => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - .5) * .00008, vy: (Math.random() - .5) * .00008,
+    r: Math.random() * 1.8 + .6,
+    a: Math.random() * .4 + .15,
+    tw: Math.random() * 3000 + 1500,
+    t0: Math.random() * 5000,
+  }));
+
+  let pmx = .5, pmy = .5;
+  document.addEventListener('mousemove', e => {
+    pmx += (e.clientX/window.innerWidth - pmx) * .02;
+    pmy += (e.clientY/window.innerHeight - pmy) * .02;
+  }, { passive: true });
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+
+    starsA.forEach(s => {
+      const tw = ((now - s.t0) % s.tw) / s.tw;
+      const alpha = s.a * (0.4 + 0.6 * Math.sin(tw * Math.PI * 2));
+      const ox = (pmx - .5) * 15;
+      const oy = (pmy - .5) * 10;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(108,99,255,${p.a})`;
+      ctx.arc(s.x * W + ox, s.y * H + oy, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+
+    starsB.forEach(s => {
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < 0) s.x = 1; if (s.x > 1) s.x = 0;
+      if (s.y < 0) s.y = 1; if (s.y > 1) s.y = 0;
+      const tw = ((now - s.t0) % s.tw) / s.tw;
+      const alpha = s.a * (0.3 + 0.7 * Math.abs(Math.sin(tw * Math.PI)));
+      const ox = (pmx - .5) * 30;
+      const oy = (pmy - .5) * 20;
+      ctx.beginPath();
+      ctx.arc(s.x * W + ox, s.y * H + oy, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(196,181,253,${alpha})`;
       ctx.fill();
     });
     requestAnimationFrame(draw);
   }
-  draw();
+  requestAnimationFrame(draw);
 })();
 
-// ─── MOUSE PARALLAX ───
-document.addEventListener('mousemove', e => {
-  const x = (e.clientX / window.innerWidth - .5) * 2;
-  const y = (e.clientY / window.innerHeight - .5) * 2;
-  document.querySelector('.orb-1').style.transform = `translate(${x*25}px,${y*18}px)`;
-  document.querySelector('.orb-2').style.transform = `translate(${-x*18}px,${-y*12}px)`;
-  document.querySelector('.orb-3').style.transform = `translate(${x*12}px,${y*8}px)`;
-}, { passive: true });
+// ─── ROLE TICKER ───
+(function() {
+  const words = document.querySelectorAll('#role-track .role-word');
+  let idx = 0;
+  function next() {
+    words[idx].style.opacity = '0';
+    words[idx].style.transform = 'translateY(-100%)';
+    idx = (idx + 1) % words.length;
+    words[idx].style.opacity = '1';
+    words[idx].style.transform = 'translateY(0)';
+    words[idx].style.transition = 'none';
+    words[idx].style.transform = 'translateY(100%)';
+    requestAnimationFrame(() => {
+      words[idx].style.transition = 'opacity .5s, transform .5s';
+      words[idx].style.opacity = '1';
+      words[idx].style.transform = 'translateY(0)';
+    });
+  }
+  // Init: hide all except first
+  words.forEach((w, i) => {
+    w.style.position = 'absolute';
+    w.style.opacity = i === 0 ? '1' : '0';
+    w.style.transition = 'opacity .5s, transform .5s';
+  });
+  setInterval(next, 2500);
+})();
 
 // ─── COUNT-UP ───
-function animCount(el) {
+function countUp(el) {
   if (el.dataset.done) return;
   el.dataset.done = '1';
   const target = parseFloat(el.dataset.target);
   const suffix = el.dataset.suffix || '';
   const prefix = el.dataset.prefix || '';
-  const isDecimal = el.dataset.target.includes('.');
+  const dec = el.dataset.target.includes('.') ? 1 : 0;
   const dur = 1800;
   const t0 = performance.now();
   function tick(now) {
     const t = Math.min((now - t0) / dur, 1);
     const e = 1 - Math.pow(1 - t, 4);
-    const v = target * e;
-    el.textContent = prefix + (isDecimal ? v.toFixed(1) : Math.round(v)) + suffix;
+    el.textContent = prefix + (dec ? (target * e).toFixed(1) : Math.round(target * e)) + suffix;
     if (t < 1) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 }
 const cObs = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) animCount(en.target); });
+  entries.forEach(en => { if (en.isIntersecting) countUp(en.target); });
 }, { threshold: .4 });
 document.querySelectorAll('[data-target]').forEach(el => cObs.observe(el));
 
-// ─── REVEAL ANIMATION ───
-const revObs = new IntersectionObserver(entries => {
+// ─── FADE-UP REVEALS ───
+const fuObs = new IntersectionObserver(entries => {
   entries.forEach((en, i) => {
-    if (en.isIntersecting) setTimeout(() => en.target.classList.add('vis'), i * 80);
+    if (en.isIntersecting) setTimeout(() => en.target.classList.add('vis'), i * 60);
   });
-}, { threshold: .08 });
-document.querySelectorAll('.tl-item, .sk-card, .ach-card, .edu-card').forEach(el => revObs.observe(el));
+}, { threshold: .06 });
+document.querySelectorAll('.fade-up').forEach(el => fuObs.observe(el));
 
-// ─── GSAP SCROLL TRIGGERS ───
+// ─── PROGRESS BARS ───
+const pbObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.querySelectorAll('.prog-fill, .bm-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.w + '%';
+    });
+    pbObs.unobserve(en.target);
+  });
+}, { threshold: .3 });
+document.querySelectorAll('.b-role, .b-meesho').forEach(el => pbObs.observe(el));
+
+// ─── GLASS SHIMMER ───
+document.querySelectorAll('.glass-shimmer').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    el.style.setProperty('--my', ((e.clientY - r.top)  / r.height * 100) + '%');
+  });
+});
+
+// ─── GSAP ───
 gsap.registerPlugin(ScrollTrigger);
 
-// Hero fade out on scroll
+// Hero parallax
 gsap.to('.hero-c', {
-  opacity: 0, y: -40,
-  scrollTrigger: { trigger: '#hero', start: 'top top', end: '60% top', scrub: true }
+  opacity: 0, y: -50,
+  scrollTrigger: { trigger: '#hero', start: 'top top', end: '65% top', scrub: true }
 });
-
-// Orb parallax
-gsap.to('.orb-1', {
-  y: '-25vh',
-  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
-});
-gsap.to('.orb-2', {
-  y: '-12vh',
-  scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
-});
-
-// Timeline line draw
-gsap.to('#tl-line', {
-  scaleY: 1,
-  ease: 'none',
-  scrollTrigger: { trigger: '.timeline', start: 'top 65%', end: 'bottom 75%', scrub: 1 }
-});
+gsap.to('.n1', { y: '-20vh', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+gsap.to('.n2', { y: '-12vh', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 } });
 
 // Meesho horizontal scroll
-const hScroll = document.getElementById('meesho-h-scroll');
-const hInner = document.getElementById('meesho-h-inner');
-if (hScroll && hInner) {
-  const getDist = () => hInner.scrollWidth - hScroll.offsetWidth;
-  gsap.to(hInner, {
-    x: () => -getDist(),
-    ease: 'none',
+const mhScroll = document.getElementById('mh-scroll');
+const mhInner  = document.getElementById('mh-inner');
+if (mhScroll && mhInner) {
+  const dist = () => mhInner.scrollWidth - mhScroll.offsetWidth;
+  gsap.to(mhInner, {
+    x: () => -dist(), ease: 'none',
     scrollTrigger: {
-      trigger: hScroll,
-      pin: true,
-      scrub: 1.2,
-      end: () => '+=' + getDist(),
-      invalidateOnRefresh: true
+      trigger: mhScroll, pin: true, scrub: 1.2,
+      end: () => '+=' + dist(), invalidateOnRefresh: true
     }
   });
 }
 
-// Growth SVG chart animate in
+// Arc progress animation
+const arcData = [
+  { id: 'arc1', pct: .65 },
+  { id: 'arc2', pct: .80 },
+  { id: 'arc3', pct: .48 },
+  { id: 'arc4', pct: .88 },
+];
+const circ = 251.2;
 ScrollTrigger.create({
-  trigger: '#growth-svg',
-  start: 'top 80%',
+  trigger: '#meesho-arcs',
+  start: 'top 75%',
   onEnter: () => {
-    document.getElementById('chart-line').classList.add('drawn');
-    document.getElementById('chart-area').classList.add('drawn');
-    document.getElementById('chart-dot').classList.add('drawn');
+    arcData.forEach(({ id, pct }) => {
+      const el = document.getElementById(id);
+      if (el) el.style.strokeDashoffset = circ * (1 - pct);
+    });
   }
 });
 
-// 3D tilt on exp cards
-document.querySelectorAll('.exp-card, .m-card').forEach(card => {
-  card.style.transition = 'transform .15s ease, border-color .2s, box-shadow .2s';
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5;
-    const y = (e.clientY - r.top) / r.height - .5;
-    card.style.transform = `perspective(700px) rotateY(${x * 6}deg) rotateX(${-y * 4}deg) translateZ(6px)`;
-  });
-  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+// Growth chart
+ScrollTrigger.create({
+  trigger: '#gchart', start: 'top 80%',
+  onEnter: () => {
+    document.getElementById('gc-line').classList.add('drawn');
+    document.getElementById('gc-area').classList.add('drawn');
+    document.getElementById('gc-dot').classList.add('drawn');
+  }
 });
 
-// Nav active links
+// ─── RADAR ANIMATION ───
+(function() {
+  const cx = 110, cy = 110, maxR = 78;
+  const skills = [.92, .85, .88, .82, .90, .87];
+  const labels = ['Growth','AI/ML','Design','Data','Fintech','Leadership'];
+  const poly = document.getElementById('radar-poly');
+  const dots = [0,1,2,3,4,5].map(i => document.getElementById('rd'+i));
+
+  function radarPts(vals) {
+    return vals.map((v, i) => {
+      const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+      const r = v * maxR;
+      return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    });
+  }
+
+  function animRadar() {
+    const finalPts = radarPts(skills);
+    const t0 = performance.now();
+    const dur = 1200;
+    function tick(now) {
+      const t = Math.min((now - t0) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const pts = finalPts.map(([fx, fy]) => [
+        cx + (fx - cx) * ease,
+        cy + (fy - cy) * ease
+      ]);
+      poly.setAttribute('points', pts.map(p => p.join(',')).join(' '));
+      dots.forEach((d, i) => { d.setAttribute('cx', pts[i][0]); d.setAttribute('cy', pts[i][1]); });
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  ScrollTrigger.create({
+    trigger: '.b-radar', start: 'top 80%', once: true,
+    onEnter: animRadar
+  });
+})();
+
+// ─── FUN FACTS ROTATOR ───
+(function() {
+  const items = document.querySelectorAll('#fun-items .fun-item');
+  let i = 0;
+  setInterval(() => {
+    items[i].classList.remove('active');
+    i = (i + 1) % items.length;
+    items[i].classList.add('active');
+  }, 2800);
+})();
+
+// ─── CONSTELLATION TOGGLE ───
+function toggleNode(node) {
+  const id = node.dataset.id;
+  const card = document.getElementById('card-' + id);
+  const isOpen = node.classList.contains('expanded');
+  // Close all others
+  document.querySelectorAll('.cst-node.expanded').forEach(n => {
+    n.classList.remove('expanded');
+    const c = document.getElementById('card-' + n.dataset.id);
+    if (c) c.classList.remove('open');
+    const lbl = n.querySelector('.toggle-label');
+    if (lbl) lbl.textContent = 'Expand';
+  });
+  if (!isOpen && card) {
+    node.classList.add('expanded');
+    card.classList.add('open');
+    const lbl = node.querySelector('.toggle-label');
+    if (lbl) lbl.textContent = 'Collapse';
+  }
+}
+
+// ─── MAGNETIC BUTTONS ───
+document.querySelectorAll('.btn-mag').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) * .35;
+    const dy = (e.clientY - r.top  - r.height/2) * .35;
+    btn.style.transform = `translate(${dx}px,${dy}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// ─── NAV ACTIVE ───
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let cur = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
-  });
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
 }, { passive: true });
-
-// ─── LOTTIE ANIMATIONS ───
-lottie.loadAnimation({
-  container: document.getElementById('lottie-trophy'),
-  renderer: 'svg',
-  loop: true,
-  autoplay: true,
-  path: 'https://assets7.lottiefiles.com/packages/lf20_touohxv0.json'
-});
-lottie.loadAnimation({
-  container: document.getElementById('lottie-success'),
-  renderer: 'svg',
-  loop: true,
-  autoplay: true,
-  path: 'https://assets9.lottiefiles.com/packages/lf20_jbrw3hcz.json'
-});
 </script>
 </body>
 </html>
